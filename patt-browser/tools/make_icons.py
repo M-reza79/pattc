@@ -65,6 +65,15 @@ def main():
         path = os.path.join(OUT, "icon%d.png" % s)
         out.save(path, "PNG", optimize=True)
         print("wrote", path)
+    # multi-size .ico for the Windows installer executable
+    build_dir = os.path.join(ROOT, "build")
+    os.makedirs(build_dir, exist_ok=True)
+    ico_path = os.path.join(build_dir, "installer.ico")
+    base.resize((256, 256), Image.LANCZOS).save(
+        ico_path, format="ICO",
+        sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)],
+    )
+    print("wrote", ico_path)
 
 
 if __name__ == "__main__":

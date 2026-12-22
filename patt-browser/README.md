@@ -8,7 +8,32 @@
 
 ## نصب سریع (ویندوز)
 
-### ۱) نصب هستهٔ محلی (یک‌بار)
+### روش ۱ — فایل نصبی (پیشنهادی)
+
+فایل زیر را دابل‌کلیک کن:
+
+```
+release\PattBrowser-Setup-1.0.0.exe
+```
+
+نصاب گرافیکی (بدون نیاز به دسترسی ادمین):
+- `xray.exe` و برنامهٔ واسط را در `%LOCALAPPDATA%\PattChrome` نصب می‌کند.
+- فایل‌های افزونه را در `%LOCALAPPDATA%\PattChrome\extension\chrome` و `...\firefox` کپی می‌کند.
+- Native Messaging را برای **Chrome، Chromium، Edge و Firefox** در رجیستری کاربر جاری (`HKCU`) ثبت می‌کند.
+- در «برنامه‌ها و ویژگی‌های» ویندوز (`Apps & Features`) یک ردیف «پت کروم (Patt Browser)» با حذف‌کنندهٔ کامل اضافه می‌کند.
+- در پایان صفحهٔ `chrome://extensions` و پوشهٔ افزونه را باز می‌کند.
+
+حالت‌های خط فرمان:
+
+```
+PattBrowser-Setup-1.0.0.exe --silent --no-open      نصب بی‌صدا
+PattBrowser-Setup-1.0.0.exe --uninstall              حذف نصب (یا از Apps & Features)
+PattBrowser-Setup-1.0.0.exe --uninstall --silent     حذف بی‌صدا
+```
+
+> نکتهٔ مهم: کروم نصب خودکار افزونهٔ خارج از Chrome Web Store را محدود کرده؛ به همین دلیل بعد از نصب، یک‌بار باید در `chrome://extensions` حالت **Developer mode** را روشن کنی و با **Load unpacked** پوشهٔ `%LOCALAPPDATA%\PattChrome\extension\chrome` را انتخاب کنی. این تنها قدم دستی است و بعد از آن همه‌چیز مثل یک افزونهٔ عادی کار می‌کند.
+
+### روش ۲ — نصب دستی هسته از پوشهٔ dist
 
 فایل زیر را اجرا کن (نیازی به Run as administrator نیست):
 
@@ -21,19 +46,19 @@ dist\install.bat
 - Native Messaging را برای **Chrome، Chromium، Edge و Firefox** در رجیستری کاربر جاری (`HKCU`) ثبت می‌کند.
 - بعد از نصب، اگر مرورگر باز بود آن را کامل ببند و دوباره باز کن.
 
-### ۲) بارگذاری افزونه در Chrome
+### بارگذاری افزونه در Chrome
 
 1. به `chrome://extensions` برو.
 2. کلید **Developer mode** (بالا سمت راست) را روشن کن.
-3. روی **Load unpacked** بزن و پوشهٔ `dist\chrome` را انتخاب کن.
+3. روی **Load unpacked** بزن و پوشهٔ `dist\chrome` (یا بعد از نصب با Setup، پوشهٔ `%LOCALAPPDATA%\PattChrome\extension\chrome`) را انتخاب کن.
 4. آیکون «پت کروم» را در نوار افزونه‌ها (کنار آیکون پازل) پین کن.
 
 > نکته: از Chrome 137 به بعد سوییچ خط فرمان `--load-extension` حذف شده؛ روش «Load unpacked» از صفحهٔ `chrome://extensions` همچنان کار می‌کند.
 
-### ۳) بارگذاری افزونه در Firefox (اختیاری)
+### بارگذاری افزونه در Firefox (اختیاری)
 
 1. به `about:debugging#/runtime/this-firefox` برو.
-2. روی **Load Temporary Add-on** بزن و فایل `dist\firefox\manifest.json` را انتخاب کن.
+2. روی **Load Temporary Add-on** بزن و فایل `dist\firefox\manifest.json` (یا بعد از نصب با Setup، `%LOCALAPPDATA%\PattChrome\extension\firefox\manifest.json`) را انتخاب کن.
 3. نصب موقت با هر بار بستن فایرفاکس پاک می‌شود؛ برای نصب دائمی افزونه باید امضا (signed) شود.
 4. Firefox برای تغییر پروکسی ممکن است نیاز به اجازهٔ «Run in Private Windows» داشته باشد؛ اگر خطای دسترسی گرفتی، این اجازه را به افزونه بده.
 
@@ -46,6 +71,32 @@ dist\install.bat
 5. با **قطع اتصال** پروکسی مرورگر به حالت عادی برمی‌گردد و هستهٔ Xray متوقف می‌شود.
 
 دکمهٔ ⚡ روی هر کانفیگ (و دکمهٔ «تست همه») تاخیر واقعی اتصال را از طریق همان کانفیگ اندازه می‌گیرد.
+
+---
+
+## ساخت خروجی ریلیز (مثل `flutter build release`)
+
+برای ساخت یک‌جای همهٔ خروجی‌ها:
+
+```bash
+# ویندوز: دابل‌کلیک روی build-release.bat  یا:
+python tools/build_release.py
+```
+
+خروجی‌ها در پوشهٔ `release/` ساخته می‌شوند:
+
+| فایل | توضیح |
+|---|---|
+| `PattBrowser-Setup-1.0.0.exe` | فایل نصبی گرافیکی ویندوز (تک‌فایل، ۱۳.۵ مگابایت) شامل هستهٔ Xray، برنامهٔ واسط و هر دو افزونه؛ + حذف‌کننده در Apps & Features |
+| `PattBrowser-Chrome-1.0.0.crx` | بستهٔ امضاشدهٔ افزونهٔ کروم با همان Extension ID |
+| `PattBrowser-Chrome-1.0.0-unpacked.zip` | پوشهٔ افزونهٔ کروم برای Load unpacked |
+| `PattBrowser-Firefox-1.0.0.xpi` | بستهٔ فایرفاکس (بدون امضای AMO؛ برای Developer Edition/Nightly یا بارگذاری موقت) |
+| `SHA256SUMS.txt` و `INSTALL.txt` | چک‌سام و راهنمای کوتاه |
+
+دربارهٔ نصب خودکار:
+- **Chrome** اجازهٔ نصب خودکار افزونهٔ خارج از Web Store را نمی‌دهد؛ مسیر تضمینی همان فایل Setup + یک‌بار Load unpacked است. فایل `.crx` برای توزیع سازمانی/سیاست‌های Chrome یا نصب در حالت Developer mode است.
+- برای نصب کاملاً بدون کلیک در کروم، تنها راه رسمی انتشار در Chrome Web Store یا استفاده از سیاست‌های سازمانی (ExtensionInstallForcelist) است.
+- **Firefox** برای نصب دائمی نیاز به امضای AMO دارد؛ فایل `.xpi` بدون امضا فقط در Developer Edition/Nightly (با `xpinstall.signatures.required=false`) یا به‌صورت موقت در `about:debugging` نصب می‌شود.
 
 ---
 
