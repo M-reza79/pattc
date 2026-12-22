@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Patt Browser parser tests</title></head>
+<body>
+<pre id="out">running</pre>
+<script src="../extension/lib/parser.js"></script>
+<script src="../extension/lib/xray.js"></script>
+<script>
+(function () {
+  function b64(s) { return btoa(unescape(encodeURIComponent(s))); }
+  function vmess(obj) { return 'vmess://' + b64(JSON.stringify(obj)); }
+
+  var uuid = '11111111-2222-3333-4444-555555555555';
+  var pbk = 'SbVKOEMjXx8Xf0hL9Lc9I_LpVjJ9h0B4h0nQ0y1Vv0M';
+  var cases = [
+    { name: 'vless-reality', link: 'vless://' + uuid + '@example.com:443?type=tcp&security=reality&pbk=' + pbk + '&fp=chrome&sni=www.example.com&sid=0123&spx=%2F&flow=xtls-rprx-vision&encryption=none#Reality%20Node' },
+    { name: 'vless-ws-tls', link: 'vless://' + uuid + '@example.com:443?type=ws&security=tls&sni=example.com&host=cdn.example.com&path=%2Fws%3Fed%3D2048&fp=chrome&alpn=h2%2Chttp%2F1.1#WS' },
+    { name: 'vless-xhttp', link: 'vless://' + uuid + '@example.com:443?type=xhttp&path=%2Fx&host=example.com&mode=stream-up&extra=%7B%22xPaddingBytes%22%3A%22100-1000%22%7D&security=tls&sni=example.com#XHTTP' },
+    { name: 'vless-grpc-reality', link: 'vless://' + uuid + '@example.com:443?type=grpc&security=reality&serviceName=grpcsvc&mode=multi&pbk=' + pbk + '&sni=example.com&sid=ab#gRPC' },
+    { name: 'vless-httpupgrade', link: 'vless://' + uuid + '@example.com:443?type=httpupgrade&host=example.com&path=%2Fup&security=tls&sni=example.com#HU' },
+    { name: 'vless-raw-http', link: 'vless://' + uuid + '@example.com:80?type=tcp&headerType=http&host=example.com,www.example.com&path=%2Fa,%2Fb#RawHTTP' },
+    { name: 'vless-tls-extras', link: 'vless://' + uuid + '@example.com:443?type=ws&security=tls&sni=example.com&host=example.com&path=%2F&alpn=h2&fp=firefox&cs=TLS_AES_128_GCM_SHA256&cp=X25519&esr=1&vcn=example.com&pcs=' + 'ab'.repeat(32) + '&ech=AEn%2BDQBFKwAgACABWIHUGj4u%2B2r4#Extras' },
+    { name: 'vless-finalmask', link: 'vless://' + uuid + '@example.com:443?type=tcp&security=reality&pbk=' + pbk + '&sni=example.com&sid=ab&fm=' + encodeURIComponent(JSON.stringify({ tcp: [{ type: 'fragment', settings: { packets: 'tlshello', lengths: ['0', '104', '1'], delays: ['0'], maxSplit: '0' } }] })) + '#FM' },
+    { name: 'vless-ipv6', link: 'vless://' + uuid + '@[2001:db8::1]:443?type=tcp&security=tls&sni=example.com#IPv6' },
+    { name: 'vless-ipv6-bare', link: 'vless://' + uuid + '@2001:db8::1:443?type=xhttp&security=tls&sni=example.com&path=%2Fx#IPv6%20Bare' },
+    { name: 'vmess-ws-tls', link: vmess({ v: 2, ps: 'VMess WS', add: 'example.com', port: '443', id: uuid, aid: '0', scy: 'auto', net: 'ws', type: 'none', host: 'cdn.example.com', path: '/vm', tls: 'tls', sni: 'example.com', alpn: 'h2,http/1.1', fp: 'chrome' }) },
+    { name: 'vmess-grpc', link: vmess({ v: 2, ps: 'VMess gRPC', add: 'example.com', port: 443, id: uuid, aid: 0, scy: 'chacha20-poly1305', net: 'grpc', type: 'multi', host: 'grpc.example.com', path: 'svc', tls: 'tls', sni: 'example.com' }) },
+    { name: 'vmess-xhttp', link: vmess({ v: 2, ps: 'VMess XHTTP', add: 'example.com', port: 443, id: uuid, net: 'xhttp', type: 'packet-up', host: 'example.com', path: '/x', tls: 'tls', sni: 'example.com' }) },
+    { name: 'vmess-raw-tcp', link: vmess({ v: 2, ps: 'VMess TCP', add: 'example.com', port: 8080, id: uuid, net: 'tcp', type: 'none' }) },
+    { name: 'vmess-std-uri', link: 'vmess://' + uuid + '@example.com:443?type=ws&security=tls&sni=example.com&host=example.com&path=%2Fstd&encryption=auto#Std' },
+    { name: 'trojan-ws', link: 'trojan://p%40ss%3Aword@example.com:443?security=tls&sni=example.com&type=ws&host=example.com&path=%2Ft&fp=chrome#Trojan%20WS' },
+    { name: 'trojan-reality', link: 'trojan://secret@example.com:443?security=reality&sni=example.com&pbk=' + pbk + '&sid=12ab&type=tcp#Trojan%20Reality' },
+    { name: 'ss-sip002', link: 'ss://' + b64('aes-256-gcm:secret').replace(/=+$/, '') + '@example.com:8388#SS%20SIP' },
+    { name: 'ss-legacy', link: 'ss://' + b64('aes-128-gcm:pass@example.com:8443') + '#SS%20Legacy' },
+    { name: 'ss-2022', link: 'ss://2022-blake3-aes-128-gcm%3A' + encodeURIComponent('AAAAAAAAAAAAAAAAAAAAAA==') + '@example.com:443#SS2022' },
+    { name: 'ss-obfs', link: 'ss://' + b64('aes-256-gcm:secret').replace(/=+$/, '') + '@example.com:80?plugin=' + encodeURIComponent('obfs-local;obfs=http;obfs-host=cdn.example.com') + '#SS%20Obfs' },
+    { name: 'ss-v2ray-plugin', link: 'ss://' + b64('aes-256-gcm:secret').replace(/=+$/, '') + '@example.com:443?plugin=' + encodeURIComponent('v2ray-plugin;mode=websocket;host=cdn.example.com;path=/plug;tls;mux=0') + '#SS%20Plugin' },
+    { name: 'socks-url', link: 'socks5://user:pass@1.2.3.4:1080#Socks%20URL' },
+    { name: 'socks-legacy', link: 'socks://' + b64('user:pass@1.2.3.4:1080') + '#Socks%20Legacy' },
+    { name: 'err-http', link: 'http://example.com:8080#NotProxy' },
+    { name: 'err-kcp', link: 'vless://' + uuid + '@example.com:443?type=kcp#KCP' },
+    { name: 'err-bad-vmess', link: 'vmess://notbase64!!!' }
+  ];
+
+  var results = [];
+  for (var i = 0; i < cases.length; i++) {
+    var c = cases[i];
+    var r = PattParser.parseLink(c.link);
+    var item = { name: c.name, ok: r.ok };
+    if (r.ok) {
+      item.profile = r.profile;
+      try {
+        item.config = PattXray.buildClientConfig(r.profile, { port: 18089 });
+      } catch (e) {
+        item.configError = String(e && e.message || e);
+      }
+    } else {
+      item.error = r.error;
+    }
+    results.push(item);
+  }
+  var multi = PattParser.parseLinks(cases[0].link + '\n\n' + cases[14].link + '\n' + cases[23].link);
+  document.getElementById('out').textContent = JSON.stringify({ results: results, parseLinksCount: multi.length }, null, 2);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+$ErrorActionPreference = 'Stop'
+$hostName = '__HOST_NAME__'
+$dest = Join-Path $env:LOCALAPPDATA 'PattChrome'
+
+Write-Host ''
+Write-Host '=== Patt Browser - uninstall local Xray host ===' -ForegroundColor Cyan
+
+$statePath = Join-Path $dest 'state.json'
+if (Test-Path $statePath) {
+    try {
+        $st = Get-Content -Raw -Encoding UTF8 $statePath | ConvertFrom-Json
+        if ($st.pid) {
+            $p = Get-Process -Id ([int]$st.pid) -ErrorAction SilentlyContinue
+            if ($p -and $p.ProcessName -ieq 'xray') {
+                Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
+            }
+        }
+    } catch { }
+}
+
+$keys = @(
+    "HKCU:\Software\Google\Chrome\NativeMessagingHosts\$hostName",
+    "HKCU:\Software\Chromium\NativeMessagingHosts\$hostName",
+    "HKCU:\Software\Microsoft\Edge\NativeMessagingHosts\$hostName",
+    "HKCU:\Software\Mozilla\NativeMessagingHosts\$hostName"
+)
+foreach ($k in $keys) {
+    if (Test-Path $k) { Remove-Item $k -Recurse -Force }
+}
+
+if (Test-Path $dest) { Remove-Item $dest -Recurse -Force }
+
+Write-Host 'Uninstalled. Remove the extension from the browser manually if needed.' -ForegroundColor Green
+Write-Host ''

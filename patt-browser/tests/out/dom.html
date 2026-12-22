@@ -1,0 +1,2407 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Patt Browser parser tests</title></head>
+<body>
+<pre id="out">{
+  "results": [
+    {
+      "name": "vless-reality",
+      "ok": true,
+      "profile": {
+        "type": "vless",
+        "name": "Reality Node",
+        "address": "example.com",
+        "port": 443,
+        "uuid": "11111111-2222-3333-4444-555555555555",
+        "encryption": "none",
+        "flow": "xtls-rprx-vision",
+        "network": "raw",
+        "headerType": "none",
+        "host": "",
+        "path": "",
+        "xhttpMode": "",
+        "xhttpExtra": null,
+        "grpcAuthority": "",
+        "grpcServiceName": "",
+        "grpcMode": "gun",
+        "security": "reality",
+        "sni": "www.example.com",
+        "fingerprint": "chrome",
+        "alpn": [],
+        "cipherSuites": "",
+        "curvePreferences": [],
+        "enableSessionResumption": false,
+        "echConfigList": "",
+        "verifyPeerCertByName": "",
+        "pinnedPeerCertSha256": "",
+        "allowInsecure": false,
+        "publicKey": "SbVKOEMjXx8Xf0hL9Lc9I_LpVjJ9h0B4h0nQ0y1Vv0M",
+        "shortId": "0123",
+        "spiderX": "/",
+        "mldsa65Verify": "",
+        "dialMode": "",
+        "tcpUserTimeout": null,
+        "finalmask": null,
+        "rawLink": "vless://11111111-2222-3333-4444-555555555555@example.com:443?type=tcp&amp;security=reality&amp;pbk=SbVKOEMjXx8Xf0hL9Lc9I_LpVjJ9h0B4h0nQ0y1Vv0M&amp;fp=chrome&amp;sni=www.example.com&amp;sid=0123&amp;spx=%2F&amp;flow=xtls-rprx-vision&amp;encryption=none#Reality%20Node"
+      },
+      "config": {
+        "log": {
+          "loglevel": "warning"
+        },
+        "inbounds": [
+          {
+            "tag": "mixed-in",
+            "listen": "127.0.0.1",
+            "port": 18089,
+            "protocol": "mixed",
+            "settings": {
+              "auth": "noauth",
+              "udp": true,
+              "allowTransparent": false
+            },
+            "sniffing": {
+              "enabled": true,
+              "destOverride": [
+                "http",
+                "tls",
+                "quic"
+              ],
+              "routeOnly": false
+            }
+          }
+        ],
+        "outbounds": [
+          {
+            "tag": "proxy",
+            "protocol": "vless",
+            "settings": {
+              "address": "example.com",
+              "port": 443,
+              "id": "11111111-2222-3333-4444-555555555555",
+              "encryption": "none",
+              "flow": "xtls-rprx-vision"
+            },
+            "streamSettings": {
+              "network": "raw",
+              "security": "reality",
+              "realitySettings": {
+                "fingerprint": "chrome",
+                "show": false,
+                "serverName": "www.example.com",
+                "publicKey": "SbVKOEMjXx8Xf0hL9Lc9I_LpVjJ9h0B4h0nQ0y1Vv0M",
+                "shortId": "0123",
+                "spiderX": "/"
+              }
+            }
+          },
+          {
+            "tag": "direct",
+            "protocol": "freedom"
+          }
+        ]
+      }
+    },
+    {
+      "name": "vless-ws-tls",
+      "ok": true,
+      "profile": {
+        "type": "vless",
+        "name": "WS",
+        "address": "example.com",
+        "port": 443,
+        "uuid": "11111111-2222-3333-4444-555555555555",
+        "encryption": "none",
+        "flow": "",
+        "network": "ws",
+        "headerType": "none",
+        "host": "cdn.example.com",
+        "path": "/ws?ed=2048",
+        "xhttpMode": "",
+        "xhttpExtra": null,
+        "grpcAuthority": "",
+        "grpcServiceName": "",
+        "grpcMode": "gun",
+        "security": "tls",
+        "sni": "example.com",
+        "fingerprint": "chrome",
+        "alpn": [
+          "h2",
+          "http/1.1"
+        ],
+        "cipherSuites": "",
+        "curvePreferences": [],
+        "enableSessionResumption": false,
+        "echConfigList": "",
+        "verifyPeerCertByName": "",
+        "pinnedPeerCertSha256": "",
+        "allowInsecure": false,
+        "publicKey": "",
+        "shortId": "",
+        "spiderX": "",
+        "mldsa65Verify": "",
+        "dialMode": "",
+        "tcpUserTimeout": null,
+        "finalmask": null,
+        "rawLink": "vless://11111111-2222-3333-4444-555555555555@example.com:443?type=ws&amp;security=tls&amp;sni=example.com&amp;host=cdn.example.com&amp;path=%2Fws%3Fed%3D2048&amp;fp=chrome&amp;alpn=h2%2Chttp%2F1.1#WS"
+      },
+      "config": {
+        "log": {
+          "loglevel": "warning"
+        },
+        "inbounds": [
+          {
+            "tag": "mixed-in",
+            "listen": "127.0.0.1",
+            "port": 18089,
+            "protocol": "mixed",
+            "settings": {
+              "auth": "noauth",
+              "udp": true,
+              "allowTransparent": false
+            },
+            "sniffing": {
+              "enabled": true,
+              "destOverride": [
+                "http",
+                "tls",
+                "quic"
+              ],
+              "routeOnly": false
+            }
+          }
+        ],
+        "outbounds": [
+          {
+            "tag": "proxy",
+            "protocol": "vless",
+            "settings": {
+              "address": "example.com",
+              "port": 443,
+              "id": "11111111-2222-3333-4444-555555555555",
+              "encryption": "none"
+            },
+            "streamSettings": {
+              "network": "ws",
+              "security": "tls",
+              "tlsSettings": {
+                "serverName": "example.com",
+                "fingerprint": "chrome",
+                "alpn": [
+                  "h2",
+                  "http/1.1"
+                ]
+              },
+              "wsSettings": {
+                "path": "/ws?ed=2048",
+                "host": "cdn.example.com"
+              }
+            }
+          },
+          {
+            "tag": "direct",
+            "protocol": "freedom"
+          }
+        ]
+      }
+    },
+    {
+      "name": "vless-xhttp",
+      "ok": true,
+      "profile": {
+        "type": "vless",
+        "name": "XHTTP",
+        "address": "example.com",
+        "port": 443,
+        "uuid": "11111111-2222-3333-4444-555555555555",
+        "encryption": "none",
+        "flow": "",
+        "network": "xhttp",
+        "headerType": "none",
+        "host": "example.com",
+        "path": "/x",
+        "xhttpMode": "stream-up",
+        "xhttpExtra": {
+          "xPaddingBytes": "100-1000"
+        },
+        "grpcAuthority": "",
+        "grpcServiceName": "",
+        "grpcMode": "gun",
+        "security": "tls",
+        "sni": "example.com",
+        "fingerprint": "chrome",
+        "alpn": [],
+        "cipherSuites": "",
+        "curvePreferences": [],
+        "enableSessionResumption": false,
+        "echConfigList": "",
+        "verifyPeerCertByName": "",
+        "pinnedPeerCertSha256": "",
+        "allowInsecure": false,
+        "publicKey": "",
+        "shortId": "",
+        "spiderX": "",
+        "mldsa65Verify": "",
+        "dialMode": "",
+        "tcpUserTimeout": null,
+        "finalmask": null,
+        "rawLink": "vless://11111111-2222-3333-4444-555555555555@example.com:443?type=xhttp&amp;path=%2Fx&amp;host=example.com&amp;mode=stream-up&amp;extra=%7B%22xPaddingBytes%22%3A%22100-1000%22%7D&amp;security=tls&amp;sni=example.com#XHTTP"
+      },
+      "config": {
+        "log": {
+          "loglevel": "warning"
+        },
+        "inbounds": [
+          {
+            "tag": "mixed-in",
+            "listen": "127.0.0.1",
+            "port": 18089,
+            "protocol": "mixed",
+            "settings": {
+              "auth": "noauth",
+              "udp": true,
+              "allowTransparent": false
+            },
+            "sniffing": {
+              "enabled": true,
+              "destOverride": [
+                "http",
+                "tls",
+                "quic"
+              ],
+              "routeOnly": false
+            }
+          }
+        ],
+        "outbounds": [
+          {
+            "tag": "proxy",
+            "protocol": "vless",
+            "settings": {
+              "address": "example.com",
+              "port": 443,
+              "id": "11111111-2222-3333-4444-555555555555",
+              "encryption": "none"
+            },
+            "streamSettings": {
+              "network": "xhttp",
+              "security": "tls",
+              "tlsSettings": {
+                "serverName": "example.com",
+                "fingerprint": "chrome"
+              },
+              "xhttpSettings": {
+                "path": "/x",
+                "host": "example.com",
+                "mode": "stream-up",
+                "extra": {
+                  "xPaddingBytes": "100-1000"
+                }
+              }
+            }
+          },
+          {
+            "tag": "direct",
+            "protocol": "freedom"
+          }
+        ]
+      }
+    },
+    {
+      "name": "vless-grpc-reality",
+      "ok": true,
+      "profile": {
+        "type": "vless",
+        "name": "gRPC",
+        "address": "example.com",
+        "port": 443,
+        "uuid": "11111111-2222-3333-4444-555555555555",
+        "encryption": "none",
+        "flow": "",
+        "network": "grpc",
+        "headerType": "none",
+        "host": "",
+        "path": "",
+        "xhttpMode": "",
+        "xhttpExtra": null,
+        "grpcAuthority": "",
+        "grpcServiceName": "grpcsvc",
+        "grpcMode": "multi",
+        "security": "reality",
+        "sni": "example.com",
+        "fingerprint": "chrome",
+        "alpn": [],
+        "cipherSuites": "",
+        "curvePreferences": [],
+        "enableSessionResumption": false,
+        "echConfigList": "",
+        "verifyPeerCertByName": "",
+        "pinnedPeerCertSha256": "",
+        "allowInsecure": false,
+        "publicKey": "SbVKOEMjXx8Xf0hL9Lc9I_LpVjJ9h0B4h0nQ0y1Vv0M",
+        "shortId": "ab",
+        "spiderX": "",
+        "mldsa65Verify": "",
+        "dialMode": "",
+        "tcpUserTimeout": null,
+        "finalmask": null,
+        "rawLink": "vless://11111111-2222-3333-4444-555555555555@example.com:443?type=grpc&amp;security=reality&amp;serviceName=grpcsvc&amp;mode=multi&amp;pbk=SbVKOEMjXx8Xf0hL9Lc9I_LpVjJ9h0B4h0nQ0y1Vv0M&amp;sni=example.com&amp;sid=ab#gRPC"
+      },
+      "config": {
+        "log": {
+          "loglevel": "warning"
+        },
+        "inbounds": [
+          {
+            "tag": "mixed-in",
+            "listen": "127.0.0.1",
+            "port": 18089,
+            "protocol": "mixed",
+            "settings": {
+              "auth": "noauth",
+              "udp": true,
+              "allowTransparent": false
+            },
+            "sniffing": {
+              "enabled": true,
+              "destOverride": [
+                "http",
+                "tls",
+                "quic"
+              ],
+              "routeOnly": false
+            }
+          }
+        ],
+        "outbounds": [
+          {
+            "tag": "proxy",
+            "protocol": "vless",
+            "settings": {
+              "address": "example.com",
+              "port": 443,
+              "id": "11111111-2222-3333-4444-555555555555",
+              "encryption": "none"
+            },
+            "streamSettings": {
+              "network": "grpc",
+              "security": "reality",
+              "realitySettings": {
+                "fingerprint": "chrome",
+                "show": false,
+                "serverName": "example.com",
+                "publicKey": "SbVKOEMjXx8Xf0hL9Lc9I_LpVjJ9h0B4h0nQ0y1Vv0M",
+                "shortId": "ab"
+              },
+              "grpcSettings": {
+                "serviceName": "grpcsvc",
+                "multiMode": true
+              }
+            }
+          },
+          {
+            "tag": "direct",
+            "protocol": "freedom"
+          }
+        ]
+      }
+    },
+    {
+      "name": "vless-httpupgrade",
+      "ok": true,
+      "profile": {
+        "type": "vless",
+        "name": "HU",
+        "address": "example.com",
+        "port": 443,
+        "uuid": "11111111-2222-3333-4444-555555555555",
+        "encryption": "none",
+        "flow": "",
+        "network": "httpupgrade",
+        "headerType": "none",
+        "host": "example.com",
+        "path": "/up",
+        "xhttpMode": "",
+        "xhttpExtra": null,
+        "grpcAuthority": "",
+        "grpcServiceName": "",
+        "grpcMode": "gun",
+        "security": "tls",
+        "sni": "example.com",
+        "fingerprint": "chrome",
+        "alpn": [],
+        "cipherSuites": "",
+        "curvePreferences": [],
+        "enableSessionResumption": false,
+        "echConfigList": "",
+        "verifyPeerCertByName": "",
+        "pinnedPeerCertSha256": "",
+        "allowInsecure": false,
+        "publicKey": "",
+        "shortId": "",
+        "spiderX": "",
+        "mldsa65Verify": "",
+        "dialMode": "",
+        "tcpUserTimeout": null,
+        "finalmask": null,
+        "rawLink": "vless://11111111-2222-3333-4444-555555555555@example.com:443?type=httpupgrade&amp;host=example.com&amp;path=%2Fup&amp;security=tls&amp;sni=example.com#HU"
+      },
+      "config": {
+        "log": {
+          "loglevel": "warning"
+        },
+        "inbounds": [
+          {
+            "tag": "mixed-in",
+            "listen": "127.0.0.1",
+            "port": 18089,
+            "protocol": "mixed",
+            "settings": {
+              "auth": "noauth",
+              "udp": true,
+              "allowTransparent": false
+            },
+            "sniffing": {
+              "enabled": true,
+              "destOverride": [
+                "http",
+                "tls",
+                "quic"
+              ],
+              "routeOnly": false
+            }
+          }
+        ],
+        "outbounds": [
+          {
+            "tag": "proxy",
+            "protocol": "vless",
+            "settings": {
+              "address": "example.com",
+              "port": 443,
+              "id": "11111111-2222-3333-4444-555555555555",
+              "encryption": "none"
+            },
+            "streamSettings": {
+              "network": "httpupgrade",
+              "security": "tls",
+              "tlsSettings": {
+                "serverName": "example.com",
+                "fingerprint": "chrome"
+              },
+              "httpupgradeSettings": {
+                "path": "/up",
+                "host": "example.com"
+              }
+            }
+          },
+          {
+            "tag": "direct",
+            "protocol": "freedom"
+          }
+        ]
+      }
+    },
+    {
+      "name": "vless-raw-http",
+      "ok": true,
+      "profile": {
+        "type": "vless",
+        "name": "RawHTTP",
+        "address": "example.com",
+        "port": 80,
+        "uuid": "11111111-2222-3333-4444-555555555555",
+        "encryption": "none",
+        "flow": "",
+        "network": "raw",
+        "headerType": "http",
+        "host": "example.com,www.example.com",
+        "path": "/a,/b",
+        "xhttpMode": "",
+        "xhttpExtra": null,
+        "grpcAuthority": "",
+        "grpcServiceName": "",
+        "grpcMode": "gun",
+        "security": "",
+        "sni": "",
+        "fingerprint": "",
+        "alpn": [],
+        "cipherSuites": "",
+        "curvePreferences": [],
+        "enableSessionResumption": false,
+        "echConfigList": "",
+        "verifyPeerCertByName": "",
+        "pinnedPeerCertSha256": "",
+        "allowInsecure": false,
+        "publicKey": "",
+        "shortId": "",
+        "spiderX": "",
+        "mldsa65Verify": "",
+        "dialMode": "",
+        "tcpUserTimeout": null,
+        "finalmask": null,
+        "rawLink": "vless://11111111-2222-3333-4444-555555555555@example.com:80?type=tcp&amp;headerType=http&amp;host=example.com,www.example.com&amp;path=%2Fa,%2Fb#RawHTTP"
+      },
+      "config": {
+        "log": {
+          "loglevel": "warning"
+        },
+        "inbounds": [
+          {
+            "tag": "mixed-in",
+            "listen": "127.0.0.1",
+            "port": 18089,
+            "protocol": "mixed",
+            "settings": {
+              "auth": "noauth",
+              "udp": true,
+              "allowTransparent": false
+            },
+            "sniffing": {
+              "enabled": true,
+              "destOverride": [
+                "http",
+                "tls",
+                "quic"
+              ],
+              "routeOnly": false
+            }
+          }
+        ],
+        "outbounds": [
+          {
+            "tag": "proxy",
+            "protocol": "vless",
+            "settings": {
+              "address": "example.com",
+              "port": 80,
+              "id": "11111111-2222-3333-4444-555555555555",
+              "encryption": "none"
+            },
+            "streamSettings": {
+              "network": "raw",
+              "rawSettings": {
+                "header": {
+                  "type": "http",
+                  "request": {
+                    "version": "1.1",
+                    "method": "GET",
+                    "path": [
+                      "/a",
+                      "/b"
+                    ],
+                    "headers": {
+                      "Host": [
+                        "example.com",
+                        "www.example.com"
+                      ],
+                      "User-Agent": [
+                        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+                      ],
+                      "Accept-Encoding": [
+                        "gzip, deflate"
+                      ],
+                      "Connection": [
+                        "keep-alive"
+                      ],
+                      "Pragma": "no-cache"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "tag": "direct",
+            "protocol": "freedom"
+          }
+        ]
+      }
+    },
+    {
+      "name": "vless-tls-extras",
+      "ok": true,
+      "profile": {
+        "type": "vless",
+        "name": "Extras",
+        "address": "example.com",
+        "port": 443,
+        "uuid": "11111111-2222-3333-4444-555555555555",
+        "encryption": "none",
+        "flow": "",
+        "network": "ws",
+        "headerType": "none",
+        "host": "example.com",
+        "path": "/",
+        "xhttpMode": "",
+        "xhttpExtra": null,
+        "grpcAuthority": "",
+        "grpcServiceName": "",
+        "grpcMode": "gun",
+        "security": "tls",
+        "sni": "example.com",
+        "fingerprint": "firefox",
+        "alpn": [
+          "h2"
+        ],
+        "cipherSuites": "TLS_AES_128_GCM_SHA256",
+        "curvePreferences": [
+          "X25519"
+        ],
+        "enableSessionResumption": true,
+        "echConfigList": "AEn+DQBFKwAgACABWIHUGj4u+2r4",
+        "verifyPeerCertByName": "example.com",
+        "pinnedPeerCertSha256": "abababababababababababababababababababababababababababababababab",
+        "allowInsecure": false,
+        "publicKey": "",
+        "shortId": "",
+        "spiderX": "",
+        "mldsa65Verify": "",
+        "dialMode": "",
+        "tcpUserTimeout": null,
+        "finalmask": null,
+        "rawLink": "vless://11111111-2222-3333-4444-555555555555@example.com:443?type=ws&amp;security=tls&amp;sni=example.com&amp;host=example.com&amp;path=%2F&amp;alpn=h2&amp;fp=firefox&amp;cs=TLS_AES_128_GCM_SHA256&amp;cp=X25519&amp;esr=1&amp;vcn=example.com&amp;pcs=abababababababababababababababababababababababababababababababab&amp;ech=AEn%2BDQBFKwAgACABWIHUGj4u%2B2r4#Extras"
+      },
+      "config": {
+        "log": {
+          "loglevel": "warning"
+        },
+        "inbounds": [
+          {
+            "tag": "mixed-in",
+            "listen": "127.0.0.1",
+            "port": 18089,
+            "protocol": "mixed",
+            "settings": {
+              "auth": "noauth",
+              "udp": true,
+              "allowTransparent": false
+            },
+            "sniffing": {
+              "enabled": true,
+              "destOverride": [
+                "http",
+                "tls",
+                "quic"
+              ],
+              "routeOnly": false
+            }
+          }
+        ],
+        "outbounds": [
+          {
+            "tag": "proxy",
+            "protocol": "vless",
+            "settings": {
+              "address": "example.com",
+              "port": 443,
+              "id": "11111111-2222-3333-4444-555555555555",
+              "encryption": "none"
+            },
+            "streamSettings": {
+              "network": "ws",
+              "security": "tls",
+              "tlsSettings": {
+                "serverName": "example.com",
+                "fingerprint": "firefox",
+                "alpn": [
+                  "h2"
+                ],
+                "cipherSuites": "TLS_AES_128_GCM_SHA256",
+                "curvePreferences": [
+                  "X25519"
+                ],
+                "enableSessionResumption": true,
+                "echConfigList": "AEn+DQBFKwAgACABWIHUGj4u+2r4",
+                "verifyPeerCertByName": "example.com",
+                "pinnedPeerCertSha256": "abababababababababababababababababababababababababababababababab"
+              },
+              "wsSettings": {
+                "path": "/",
+                "host": "example.com"
+              }
+            }
+          },
+          {
+            "tag": "direct",
+            "protocol": "freedom"
+          }
+        ]
+      }
+    },
+    {
+      "name": "vless-finalmask",
+      "ok": true,
+      "profile": {
+        "type": "vless",
+        "name": "FM",
+        "address": "example.com",
+        "port": 443,
+        "uuid": "11111111-2222-3333-4444-555555555555",
+        "encryption": "none",
+        "flow": "",
+        "network": "raw",
+        "headerType": "none",
+        "host": "",
+        "path": "",
+        "xhttpMode": "",
+        "xhttpExtra": null,
+        "grpcAuthority": "",
+        "grpcServiceName": "",
+        "grpcMode": "gun",
+        "security": "reality",
+        "sni": "example.com",
+        "fingerprint": "chrome",
+        "alpn": [],
+        "cipherSuites": "",
+        "curvePreferences": [],
+        "enableSessionResumption": false,
+        "echConfigList": "",
+        "verifyPeerCertByName": "",
+        "pinnedPeerCertSha256": "",
+        "allowInsecure": false,
+        "publicKey": "SbVKOEMjXx8Xf0hL9Lc9I_LpVjJ9h0B4h0nQ0y1Vv0M",
+        "shortId": "ab",
+        "spiderX": "",
+        "mldsa65Verify": "",
+        "dialMode": "",
+        "tcpUserTimeout": null,
+        "finalmask": {
+          "tcp": [
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "tlshello",
+                "lengths": [
+                  "0",
+                  "104",
+                  "1"
+                ],
+                "delays": [
+                  "0"
+                ],
+                "maxSplit": "0"
+              }
+            }
+          ]
+        },
+        "rawLink": "vless://11111111-2222-3333-4444-555555555555@example.com:443?type=tcp&amp;security=reality&amp;pbk=SbVKOEMjXx8Xf0hL9Lc9I_LpVjJ9h0B4h0nQ0y1Vv0M&amp;sni=example.com&amp;sid=ab&amp;fm=%7B%22tcp%22%3A%5B%7B%22type%22%3A%22fragment%22%2C%22settings%22%3A%7B%22packets%22%3A%22tlshello%22%2C%22lengths%22%3A%5B%220%22%2C%22104%22%2C%221%22%5D%2C%22delays%22%3A%5B%220%22%5D%2C%22maxSplit%22%3A%220%22%7D%7D%5D%7D#FM"
+      },
+      "config": {
+        "log": {
+          "loglevel": "warning"
+        },
+        "inbounds": [
+          {
+            "tag": "mixed-in",
+            "listen": "127.0.0.1",
+            "port": 18089,
+            "protocol": "mixed",
+            "settings": {
+              "auth": "noauth",
+              "udp": true,
+              "allowTransparent": false
+            },
+            "sniffing": {
+              "enabled": true,
+              "destOverride": [
+                "http",
+                "tls",
+                "quic"
+              ],
+              "routeOnly": false
+            }
+          }
+        ],
+        "outbounds": [
+          {
+            "tag": "proxy",
+            "protocol": "vless",
+            "settings": {
+              "address": "example.com",
+              "port": 443,
+              "id": "11111111-2222-3333-4444-555555555555",
+              "encryption": "none"
+            },
+            "streamSettings": {
+              "network": "raw",
+              "security": "reality",
+              "realitySettings": {
+                "fingerprint": "chrome",
+                "show": false,
+                "serverName": "example.com",
+                "publicKey": "SbVKOEMjXx8Xf0hL9Lc9I_LpVjJ9h0B4h0nQ0y1Vv0M",
+                "shortId": "ab"
+              },
+              "finalmask": {
+                "tcp": [
+                  {
+                    "type": "fragment",
+                    "settings": {
+                      "packets": "tlshello",
+                      "lengths": [
+                        "0",
+                        "104",
+                        "1"
+                      ],
+                      "delays": [
+                        "0"
+                      ],
+                      "maxSplit": "0"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "tag": "direct",
+            "protocol": "freedom"
+          }
+        ]
+      }
+    },
+    {
+      "name": "vless-ipv6",
+      "ok": true,
+      "profile": {
+        "type": "vless",
+        "name": "IPv6",
+        "address": "2001:db8::1",
+        "port": 443,
+        "uuid": "11111111-2222-3333-4444-555555555555",
+        "encryption": "none",
+        "flow": "",
+        "network": "raw",
+        "headerType": "none",
+        "host": "",
+        "path": "",
+        "xhttpMode": "",
+        "xhttpExtra": null,
+        "grpcAuthority": "",
+        "grpcServiceName": "",
+        "grpcMode": "gun",
+        "security": "tls",
+        "sni": "example.com",
+        "fingerprint": "chrome",
+        "alpn": [],
+        "cipherSuites": "",
+        "curvePreferences": [],
+        "enableSessionResumption": false,
+        "echConfigList": "",
+        "verifyPeerCertByName": "",
+        "pinnedPeerCertSha256": "",
+        "allowInsecure": false,
+        "publicKey": "",
+        "shortId": "",
+        "spiderX": "",
+        "mldsa65Verify": "",
+        "dialMode": "",
+        "tcpUserTimeout": null,
+        "finalmask": null,
+        "rawLink": "vless://11111111-2222-3333-4444-555555555555@[2001:db8::1]:443?type=tcp&amp;security=tls&amp;sni=example.com#IPv6"
+      },
+      "config": {
+        "log": {
+          "loglevel": "warning"
+        },
+        "inbounds": [
+          {
+            "tag": "mixed-in",
+            "listen": "127.0.0.1",
+            "port": 18089,
+            "protocol": "mixed",
+            "settings": {
+              "auth": "noauth",
+              "udp": true,
+              "allowTransparent": false
+            },
+            "sniffing": {
+              "enabled": true,
+              "destOverride": [
+                "http",
+                "tls",
+                "quic"
+              ],
+              "routeOnly": false
+            }
+          }
+        ],
+        "outbounds": [
+          {
+            "tag": "proxy",
+            "protocol": "vless",
+            "settings": {
+              "address": "2001:db8::1",
+              "port": 443,
+              "id": "11111111-2222-3333-4444-555555555555",
+              "encryption": "none"
+            },
+            "streamSettings": {
+              "network": "raw",
+              "security": "tls",
+              "tlsSettings": {
+                "serverName": "example.com",
+                "fingerprint": "chrome"
+              }
+            }
+          },
+          {
+            "tag": "direct",
+            "protocol": "freedom"
+          }
+        ]
+      }
+    },
+    {
+      "name": "vless-ipv6-bare",
+      "ok": true,
+      "profile": {
+        "type": "vless",
+        "name": "IPv6 Bare",
+        "address": "2001:db8::1",
+        "port": 443,
+        "uuid": "11111111-2222-3333-4444-555555555555",
+        "encryption": "none",
+        "flow": "",
+        "network": "xhttp",
+        "headerType": "none",
+        "host": "",
+        "path": "/x",
+        "xhttpMode": "",
+        "xhttpExtra": null,
+        "grpcAuthority": "",
+        "grpcServiceName": "",
+        "grpcMode": "gun",
+        "security": "tls",
+        "sni": "example.com",
+        "fingerprint": "chrome",
+        "alpn": [],
+        "cipherSuites": "",
+        "curvePreferences": [],
+        "enableSessionResumption": false,
+        "echConfigList": "",
+        "verifyPeerCertByName": "",
+        "pinnedPeerCertSha256": "",
+        "allowInsecure": false,
+        "publicKey": "",
+        "shortId": "",
+        "spiderX": "",
+        "mldsa65Verify": "",
+        "dialMode": "",
+        "tcpUserTimeout": null,
+        "finalmask": null,
+        "rawLink": "vless://11111111-2222-3333-4444-555555555555@2001:db8::1:443?type=xhttp&amp;security=tls&amp;sni=example.com&amp;path=%2Fx#IPv6%20Bare"
+      },
+      "config": {
+        "log": {
+          "loglevel": "warning"
+        },
+        "inbounds": [
+          {
+            "tag": "mixed-in",
+            "listen": "127.0.0.1",
+            "port": 18089,
+            "protocol": "mixed",
+            "settings": {
+              "auth": "noauth",
+              "udp": true,
+              "allowTransparent": false
+            },
+            "sniffing": {
+              "enabled": true,
+              "destOverride": [
+                "http",
+                "tls",
+                "quic"
+              ],
+              "routeOnly": false
+            }
+          }
+        ],
+        "outbounds": [
+          {
+            "tag": "proxy",
+            "protocol": "vless",
+            "settings": {
+              "address": "2001:db8::1",
+              "port": 443,
+              "id": "11111111-2222-3333-4444-555555555555",
+              "encryption": "none"
+            },
+            "streamSettings": {
+              "network": "xhttp",
+              "security": "tls",
+              "tlsSettings": {
+                "serverName": "example.com",
+                "fingerprint": "chrome"
+              },
+              "xhttpSettings": {
+                "path": "/x"
+              }
+            }
+          },
+          {
+            "tag": "direct",
+            "protocol": "freedom"
+          }
+        ]
+      }
+    },
+    {
+      "name": "vmess-ws-tls",
+      "ok": true,
+      "profile": {
+        "type": "vmess",
+        "name": "VMess WS",
+        "address": "example.com",
+        "port": 443,
+        "uuid": "11111111-2222-3333-4444-555555555555",
+        "alterId": 0,
+        "vmessSecurity": "auto",
+        "network": "ws",
+        "headerType": "none",
+        "host": "cdn.example.com",
+        "path": "/vm",
+        "xhttpMode": "",
+        "xhttpExtra": null,
+        "grpcAuthority": "",
+        "grpcServiceName": "",
+        "grpcMode": "gun",
+        "security": "tls",
+        "sni": "example.com",
+        "fingerprint": "chrome",
+        "alpn": [
+          "h2",
+          "http/1.1"
+        ],
+        "cipherSuites": "",
+        "curvePreferences": [],
+        "enableSessionResumption": false,
+        "echConfigList": "",
+        "verifyPeerCertByName": "",
+        "pinnedPeerCertSha256": "",
+        "allowInsecure": false,
+        "publicKey": "",
+        "shortId": "",
+        "spiderX": "",
+        "mldsa65Verify": "",
+        "dialMode": "",
+        "tcpUserTimeout": null,
+        "finalmask": null,
+        "rawLink": "vmess://eyJ2IjoyLCJwcyI6IlZNZXNzIFdTIiwiYWRkIjoiZXhhbXBsZS5jb20iLCJwb3J0IjoiNDQzIiwiaWQiOiIxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUiLCJhaWQiOiIwIiwic2N5IjoiYXV0byIsIm5ldCI6IndzIiwidHlwZSI6Im5vbmUiLCJob3N0IjoiY2RuLmV4YW1wbGUuY29tIiwicGF0aCI6Ii92bSIsInRscyI6InRscyIsInNuaSI6ImV4YW1wbGUuY29tIiwiYWxwbiI6ImgyLGh0dHAvMS4xIiwiZnAiOiJjaHJvbWUifQ=="
+      },
+      "config": {
+        "log": {
+          "loglevel": "warning"
+        },
+        "inbounds": [
+          {
+            "tag": "mixed-in",
+            "listen": "127.0.0.1",
+            "port": 18089,
+            "protocol": "mixed",
+            "settings": {
+              "auth": "noauth",
+              "udp": true,
+              "allowTransparent": false
+            },
+            "sniffing": {
+              "enabled": true,
+              "destOverride": [
+                "http",
+                "tls",
+                "quic"
+              ],
+              "routeOnly": false
+            }
+          }
+        ],
+        "outbounds": [
+          {
+            "tag": "proxy",
+            "protocol": "vmess",
+            "settings": {
+              "address": "example.com",
+              "port": 443,
+              "id": "11111111-2222-3333-4444-555555555555",
+              "alterId": 0,
+              "security": "auto"
+            },
+            "streamSettings": {
+              "network": "ws",
+              "security": "tls",
+              "tlsSettings": {
+                "serverName": "example.com",
+                "fingerprint": "chrome",
+                "alpn": [
+                  "h2",
+                  "http/1.1"
+                ]
+              },
+              "wsSettings": {
+                "path": "/vm",
+                "host": "cdn.example.com"
+              }
+            }
+          },
+          {
+            "tag": "direct",
+            "protocol": "freedom"
+          }
+        ]
+      }
+    },
+    {
+      "name": "vmess-grpc",
+      "ok": true,
+      "profile": {
+        "type": "vmess",
+        "name": "VMess gRPC",
+        "address": "example.com",
+        "port": 443,
+        "uuid": "11111111-2222-3333-4444-555555555555",
+        "alterId": 0,
+        "vmessSecurity": "chacha20-poly1305",
+        "network": "grpc",
+        "headerType": "none",
+        "host": "",
+        "path": "",
+        "xhttpMode": "",
+        "xhttpExtra": null,
+        "grpcAuthority": "grpc.example.com",
+        "grpcServiceName": "svc",
+        "grpcMode": "multi",
+        "security": "tls",
+        "sni": "example.com",
+        "fingerprint": "chrome",
+        "alpn": [],
+        "cipherSuites": "",
+        "curvePreferences": [],
+        "enableSessionResumption": false,
+        "echConfigList": "",
+        "verifyPeerCertByName": "",
+        "pinnedPeerCertSha256": "",
+        "allowInsecure": false,
+        "publicKey": "",
+        "shortId": "",
+        "spiderX": "",
+        "mldsa65Verify": "",
+        "dialMode": "",
+        "tcpUserTimeout": null,
+        "finalmask": null,
+        "rawLink": "vmess://eyJ2IjoyLCJwcyI6IlZNZXNzIGdSUEMiLCJhZGQiOiJleGFtcGxlLmNvbSIsInBvcnQiOjQ0MywiaWQiOiIxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUiLCJhaWQiOjAsInNjeSI6ImNoYWNoYTIwLXBvbHkxMzA1IiwibmV0IjoiZ3JwYyIsInR5cGUiOiJtdWx0aSIsImhvc3QiOiJncnBjLmV4YW1wbGUuY29tIiwicGF0aCI6InN2YyIsInRscyI6InRscyIsInNuaSI6ImV4YW1wbGUuY29tIn0="
+      },
+      "config": {
+        "log": {
+          "loglevel": "warning"
+        },
+        "inbounds": [
+          {
+            "tag": "mixed-in",
+            "listen": "127.0.0.1",
+            "port": 18089,
+            "protocol": "mixed",
+            "settings": {
+              "auth": "noauth",
+              "udp": true,
+              "allowTransparent": false
+            },
+            "sniffing": {
+              "enabled": true,
+              "destOverride": [
+                "http",
+                "tls",
+                "quic"
+              ],
+              "routeOnly": false
+            }
+          }
+        ],
+        "outbounds": [
+          {
+            "tag": "proxy",
+            "protocol": "vmess",
+            "settings": {
+              "address": "example.com",
+              "port": 443,
+              "id": "11111111-2222-3333-4444-555555555555",
+              "alterId": 0,
+              "security": "chacha20-poly1305"
+            },
+            "streamSettings": {
+              "network": "grpc",
+              "security": "tls",
+              "tlsSettings": {
+                "serverName": "example.com",
+                "fingerprint": "chrome"
+              },
+              "grpcSettings": {
+                "serviceName": "svc",
+                "multiMode": true,
+                "authority": "grpc.example.com"
+              }
+            }
+          },
+          {
+            "tag": "direct",
+            "protocol": "freedom"
+          }
+        ]
+      }
+    },
+    {
+      "name": "vmess-xhttp",
+      "ok": true,
+      "profile": {
+        "type": "vmess",
+        "name": "VMess XHTTP",
+        "address": "example.com",
+        "port": 443,
+        "uuid": "11111111-2222-3333-4444-555555555555",
+        "alterId": 0,
+        "vmessSecurity": "auto",
+        "network": "xhttp",
+        "headerType": "none",
+        "host": "example.com",
+        "path": "/x",
+        "xhttpMode": "packet-up",
+        "xhttpExtra": null,
+        "grpcAuthority": "",
+        "grpcServiceName": "",
+        "grpcMode": "gun",
+        "security": "tls",
+        "sni": "example.com",
+        "fingerprint": "chrome",
+        "alpn": [],
+        "cipherSuites": "",
+        "curvePreferences": [],
+        "enableSessionResumption": false,
+        "echConfigList": "",
+        "verifyPeerCertByName": "",
+        "pinnedPeerCertSha256": "",
+        "allowInsecure": false,
+        "publicKey": "",
+        "shortId": "",
+        "spiderX": "",
+        "mldsa65Verify": "",
+        "dialMode": "",
+        "tcpUserTimeout": null,
+        "finalmask": null,
+        "rawLink": "vmess://eyJ2IjoyLCJwcyI6IlZNZXNzIFhIVFRQIiwiYWRkIjoiZXhhbXBsZS5jb20iLCJwb3J0Ijo0NDMsImlkIjoiMTExMTExMTEtMjIyMi0zMzMzLTQ0NDQtNTU1NTU1NTU1NTU1IiwibmV0IjoieGh0dHAiLCJ0eXBlIjoicGFja2V0LXVwIiwiaG9zdCI6ImV4YW1wbGUuY29tIiwicGF0aCI6Ii94IiwidGxzIjoidGxzIiwic25pIjoiZXhhbXBsZS5jb20ifQ=="
+      },
+      "config": {
+        "log": {
+          "loglevel": "warning"
+        },
+        "inbounds": [
+          {
+            "tag": "mixed-in",
+            "listen": "127.0.0.1",
+            "port": 18089,
+            "protocol": "mixed",
+            "settings": {
+              "auth": "noauth",
+              "udp": true,
+              "allowTransparent": false
+            },
+            "sniffing": {
+              "enabled": true,
+              "destOverride": [
+                "http",
+                "tls",
+                "quic"
+              ],
+              "routeOnly": false
+            }
+          }
+        ],
+        "outbounds": [
+          {
+            "tag": "proxy",
+            "protocol": "vmess",
+            "settings": {
+              "address": "example.com",
+              "port": 443,
+              "id": "11111111-2222-3333-4444-555555555555",
+              "alterId": 0,
+              "security": "auto"
+            },
+            "streamSettings": {
+              "network": "xhttp",
+              "security": "tls",
+              "tlsSettings": {
+                "serverName": "example.com",
+                "fingerprint": "chrome"
+              },
+              "xhttpSettings": {
+                "path": "/x",
+                "host": "example.com",
+                "mode": "packet-up"
+              }
+            }
+          },
+          {
+            "tag": "direct",
+            "protocol": "freedom"
+          }
+        ]
+      }
+    },
+    {
+      "name": "vmess-raw-tcp",
+      "ok": true,
+      "profile": {
+        "type": "vmess",
+        "name": "VMess TCP",
+        "address": "example.com",
+        "port": 8080,
+        "uuid": "11111111-2222-3333-4444-555555555555",
+        "alterId": 0,
+        "vmessSecurity": "auto",
+        "network": "raw",
+        "headerType": "none",
+        "host": "",
+        "path": "",
+        "xhttpMode": "",
+        "xhttpExtra": null,
+        "grpcAuthority": "",
+        "grpcServiceName": "",
+        "grpcMode": "gun",
+        "security": "",
+        "sni": "",
+        "fingerprint": "",
+        "alpn": [],
+        "cipherSuites": "",
+        "curvePreferences": [],
+        "enableSessionResumption": false,
+        "echConfigList": "",
+        "verifyPeerCertByName": "",
+        "pinnedPeerCertSha256": "",
+        "allowInsecure": false,
+        "publicKey": "",
+        "shortId": "",
+        "spiderX": "",
+        "mldsa65Verify": "",
+        "dialMode": "",
+        "tcpUserTimeout": null,
+        "finalmask": null,
+        "rawLink": "vmess://eyJ2IjoyLCJwcyI6IlZNZXNzIFRDUCIsImFkZCI6ImV4YW1wbGUuY29tIiwicG9ydCI6ODA4MCwiaWQiOiIxMTExMTExMS0yMjIyLTMzMzMtNDQ0NC01NTU1NTU1NTU1NTUiLCJuZXQiOiJ0Y3AiLCJ0eXBlIjoibm9uZSJ9"
+      },
+      "config": {
+        "log": {
+          "loglevel": "warning"
+        },
+        "inbounds": [
+          {
+            "tag": "mixed-in",
+            "listen": "127.0.0.1",
+            "port": 18089,
+            "protocol": "mixed",
+            "settings": {
+              "auth": "noauth",
+              "udp": true,
+              "allowTransparent": false
+            },
+            "sniffing": {
+              "enabled": true,
+              "destOverride": [
+                "http",
+                "tls",
+                "quic"
+              ],
+              "routeOnly": false
+            }
+          }
+        ],
+        "outbounds": [
+          {
+            "tag": "proxy",
+            "protocol": "vmess",
+            "settings": {
+              "address": "example.com",
+              "port": 8080,
+              "id": "11111111-2222-3333-4444-555555555555",
+              "alterId": 0,
+              "security": "auto"
+            },
+            "streamSettings": {
+              "network": "raw"
+            }
+          },
+          {
+            "tag": "direct",
+            "protocol": "freedom"
+          }
+        ]
+      }
+    },
+    {
+      "name": "vmess-std-uri",
+      "ok": true,
+      "profile": {
+        "type": "vmess",
+        "name": "Std",
+        "address": "example.com",
+        "port": 443,
+        "uuid": "11111111-2222-3333-4444-555555555555",
+        "alterId": 0,
+        "vmessSecurity": "auto",
+        "network": "ws",
+        "headerType": "none",
+        "host": "example.com",
+        "path": "/std",
+        "xhttpMode": "",
+        "xhttpExtra": null,
+        "grpcAuthority": "",
+        "grpcServiceName": "",
+        "grpcMode": "gun",
+        "security": "tls",
+        "sni": "example.com",
+        "fingerprint": "chrome",
+        "alpn": [],
+        "cipherSuites": "",
+        "curvePreferences": [],
+        "enableSessionResumption": false,
+        "echConfigList": "",
+        "verifyPeerCertByName": "",
+        "pinnedPeerCertSha256": "",
+        "allowInsecure": false,
+        "publicKey": "",
+        "shortId": "",
+        "spiderX": "",
+        "mldsa65Verify": "",
+        "dialMode": "",
+        "tcpUserTimeout": null,
+        "finalmask": null,
+        "rawLink": "vmess://11111111-2222-3333-4444-555555555555@example.com:443?type=ws&amp;security=tls&amp;sni=example.com&amp;host=example.com&amp;path=%2Fstd&amp;encryption=auto#Std"
+      },
+      "config": {
+        "log": {
+          "loglevel": "warning"
+        },
+        "inbounds": [
+          {
+            "tag": "mixed-in",
+            "listen": "127.0.0.1",
+            "port": 18089,
+            "protocol": "mixed",
+            "settings": {
+              "auth": "noauth",
+              "udp": true,
+              "allowTransparent": false
+            },
+            "sniffing": {
+              "enabled": true,
+              "destOverride": [
+                "http",
+                "tls",
+                "quic"
+              ],
+              "routeOnly": false
+            }
+          }
+        ],
+        "outbounds": [
+          {
+            "tag": "proxy",
+            "protocol": "vmess",
+            "settings": {
+              "address": "example.com",
+              "port": 443,
+              "id": "11111111-2222-3333-4444-555555555555",
+              "alterId": 0,
+              "security": "auto"
+            },
+            "streamSettings": {
+              "network": "ws",
+              "security": "tls",
+              "tlsSettings": {
+                "serverName": "example.com",
+                "fingerprint": "chrome"
+              },
+              "wsSettings": {
+                "path": "/std",
+                "host": "example.com"
+              }
+            }
+          },
+          {
+            "tag": "direct",
+            "protocol": "freedom"
+          }
+        ]
+      }
+    },
+    {
+      "name": "trojan-ws",
+      "ok": true,
+      "profile": {
+        "type": "trojan",
+        "name": "Trojan WS",
+        "address": "example.com",
+        "port": 443,
+        "password": "p@ss:word",
+        "network": "ws",
+        "headerType": "none",
+        "host": "example.com",
+        "path": "/t",
+        "xhttpMode": "",
+        "xhttpExtra": null,
+        "grpcAuthority": "",
+        "grpcServiceName": "",
+        "grpcMode": "gun",
+        "security": "tls",
+        "sni": "example.com",
+        "fingerprint": "chrome",
+        "alpn": [],
+        "cipherSuites": "",
+        "curvePreferences": [],
+        "enableSessionResumption": false,
+        "echConfigList": "",
+        "verifyPeerCertByName": "",
+        "pinnedPeerCertSha256": "",
+        "allowInsecure": false,
+        "publicKey": "",
+        "shortId": "",
+        "spiderX": "",
+        "mldsa65Verify": "",
+        "dialMode": "",
+        "tcpUserTimeout": null,
+        "finalmask": null,
+        "rawLink": "trojan://p%40ss%3Aword@example.com:443?security=tls&amp;sni=example.com&amp;type=ws&amp;host=example.com&amp;path=%2Ft&amp;fp=chrome#Trojan%20WS"
+      },
+      "config": {
+        "log": {
+          "loglevel": "warning"
+        },
+        "inbounds": [
+          {
+            "tag": "mixed-in",
+            "listen": "127.0.0.1",
+            "port": 18089,
+            "protocol": "mixed",
+            "settings": {
+              "auth": "noauth",
+              "udp": true,
+              "allowTransparent": false
+            },
+            "sniffing": {
+              "enabled": true,
+              "destOverride": [
+                "http",
+                "tls",
+                "quic"
+              ],
+              "routeOnly": false
+            }
+          }
+        ],
+        "outbounds": [
+          {
+            "tag": "proxy",
+            "protocol": "trojan",
+            "settings": {
+              "address": "example.com",
+              "port": 443,
+              "password": "p@ss:word"
+            },
+            "streamSettings": {
+              "network": "ws",
+              "security": "tls",
+              "tlsSettings": {
+                "serverName": "example.com",
+                "fingerprint": "chrome"
+              },
+              "wsSettings": {
+                "path": "/t",
+                "host": "example.com"
+              }
+            }
+          },
+          {
+            "tag": "direct",
+            "protocol": "freedom"
+          }
+        ]
+      }
+    },
+    {
+      "name": "trojan-reality",
+      "ok": true,
+      "profile": {
+        "type": "trojan",
+        "name": "Trojan Reality",
+        "address": "example.com",
+        "port": 443,
+        "password": "secret",
+        "network": "raw",
+        "headerType": "none",
+        "host": "",
+        "path": "",
+        "xhttpMode": "",
+        "xhttpExtra": null,
+        "grpcAuthority": "",
+        "grpcServiceName": "",
+        "grpcMode": "gun",
+        "security": "reality",
+        "sni": "example.com",
+        "fingerprint": "chrome",
+        "alpn": [],
+        "cipherSuites": "",
+        "curvePreferences": [],
+        "enableSessionResumption": false,
+        "echConfigList": "",
+        "verifyPeerCertByName": "",
+        "pinnedPeerCertSha256": "",
+        "allowInsecure": false,
+        "publicKey": "SbVKOEMjXx8Xf0hL9Lc9I_LpVjJ9h0B4h0nQ0y1Vv0M",
+        "shortId": "12ab",
+        "spiderX": "",
+        "mldsa65Verify": "",
+        "dialMode": "",
+        "tcpUserTimeout": null,
+        "finalmask": null,
+        "rawLink": "trojan://secret@example.com:443?security=reality&amp;sni=example.com&amp;pbk=SbVKOEMjXx8Xf0hL9Lc9I_LpVjJ9h0B4h0nQ0y1Vv0M&amp;sid=12ab&amp;type=tcp#Trojan%20Reality"
+      },
+      "config": {
+        "log": {
+          "loglevel": "warning"
+        },
+        "inbounds": [
+          {
+            "tag": "mixed-in",
+            "listen": "127.0.0.1",
+            "port": 18089,
+            "protocol": "mixed",
+            "settings": {
+              "auth": "noauth",
+              "udp": true,
+              "allowTransparent": false
+            },
+            "sniffing": {
+              "enabled": true,
+              "destOverride": [
+                "http",
+                "tls",
+                "quic"
+              ],
+              "routeOnly": false
+            }
+          }
+        ],
+        "outbounds": [
+          {
+            "tag": "proxy",
+            "protocol": "trojan",
+            "settings": {
+              "address": "example.com",
+              "port": 443,
+              "password": "secret"
+            },
+            "streamSettings": {
+              "network": "raw",
+              "security": "reality",
+              "realitySettings": {
+                "fingerprint": "chrome",
+                "show": false,
+                "serverName": "example.com",
+                "publicKey": "SbVKOEMjXx8Xf0hL9Lc9I_LpVjJ9h0B4h0nQ0y1Vv0M",
+                "shortId": "12ab"
+              }
+            }
+          },
+          {
+            "tag": "direct",
+            "protocol": "freedom"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ss-sip002",
+      "ok": true,
+      "profile": {
+        "type": "ss",
+        "name": "SS SIP",
+        "address": "example.com",
+        "port": 8388,
+        "method": "aes-256-gcm",
+        "password": "secret",
+        "network": "raw",
+        "headerType": "none",
+        "host": "",
+        "path": "",
+        "security": "",
+        "sni": "",
+        "fingerprint": "",
+        "alpn": [],
+        "cipherSuites": "",
+        "curvePreferences": [],
+        "enableSessionResumption": false,
+        "echConfigList": "",
+        "verifyPeerCertByName": "",
+        "pinnedPeerCertSha256": "",
+        "allowInsecure": false,
+        "publicKey": "",
+        "shortId": "",
+        "spiderX": "",
+        "mldsa65Verify": "",
+        "dialMode": "",
+        "tcpUserTimeout": null,
+        "finalmask": null,
+        "uot": false,
+        "rawLink": "ss://YWVzLTI1Ni1nY206c2VjcmV0@example.com:8388#SS%20SIP"
+      },
+      "config": {
+        "log": {
+          "loglevel": "warning"
+        },
+        "inbounds": [
+          {
+            "tag": "mixed-in",
+            "listen": "127.0.0.1",
+            "port": 18089,
+            "protocol": "mixed",
+            "settings": {
+              "auth": "noauth",
+              "udp": true,
+              "allowTransparent": false
+            },
+            "sniffing": {
+              "enabled": true,
+              "destOverride": [
+                "http",
+                "tls",
+                "quic"
+              ],
+              "routeOnly": false
+            }
+          }
+        ],
+        "outbounds": [
+          {
+            "tag": "proxy",
+            "protocol": "shadowsocks",
+            "settings": {
+              "address": "example.com",
+              "port": 8388,
+              "password": "secret",
+              "method": "aes-256-gcm"
+            },
+            "streamSettings": {
+              "network": "raw"
+            }
+          },
+          {
+            "tag": "direct",
+            "protocol": "freedom"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ss-legacy",
+      "ok": true,
+      "profile": {
+        "type": "ss",
+        "name": "SS Legacy",
+        "address": "example.com",
+        "port": 8443,
+        "method": "aes-128-gcm",
+        "password": "pass",
+        "network": "raw",
+        "headerType": "none",
+        "host": "",
+        "path": "",
+        "security": "",
+        "sni": "",
+        "fingerprint": "",
+        "alpn": [],
+        "cipherSuites": "",
+        "curvePreferences": [],
+        "enableSessionResumption": false,
+        "echConfigList": "",
+        "verifyPeerCertByName": "",
+        "pinnedPeerCertSha256": "",
+        "allowInsecure": false,
+        "publicKey": "",
+        "shortId": "",
+        "spiderX": "",
+        "mldsa65Verify": "",
+        "dialMode": "",
+        "tcpUserTimeout": null,
+        "finalmask": null,
+        "uot": false,
+        "rawLink": "ss://YWVzLTEyOC1nY206cGFzc0BleGFtcGxlLmNvbTo4NDQz#SS%20Legacy"
+      },
+      "config": {
+        "log": {
+          "loglevel": "warning"
+        },
+        "inbounds": [
+          {
+            "tag": "mixed-in",
+            "listen": "127.0.0.1",
+            "port": 18089,
+            "protocol": "mixed",
+            "settings": {
+              "auth": "noauth",
+              "udp": true,
+              "allowTransparent": false
+            },
+            "sniffing": {
+              "enabled": true,
+              "destOverride": [
+                "http",
+                "tls",
+                "quic"
+              ],
+              "routeOnly": false
+            }
+          }
+        ],
+        "outbounds": [
+          {
+            "tag": "proxy",
+            "protocol": "shadowsocks",
+            "settings": {
+              "address": "example.com",
+              "port": 8443,
+              "password": "pass",
+              "method": "aes-128-gcm"
+            },
+            "streamSettings": {
+              "network": "raw"
+            }
+          },
+          {
+            "tag": "direct",
+            "protocol": "freedom"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ss-2022",
+      "ok": true,
+      "profile": {
+        "type": "ss",
+        "name": "SS2022",
+        "address": "example.com",
+        "port": 443,
+        "method": "2022-blake3-aes-128-gcm",
+        "password": "AAAAAAAAAAAAAAAAAAAAAA==",
+        "network": "raw",
+        "headerType": "none",
+        "host": "",
+        "path": "",
+        "security": "",
+        "sni": "",
+        "fingerprint": "",
+        "alpn": [],
+        "cipherSuites": "",
+        "curvePreferences": [],
+        "enableSessionResumption": false,
+        "echConfigList": "",
+        "verifyPeerCertByName": "",
+        "pinnedPeerCertSha256": "",
+        "allowInsecure": false,
+        "publicKey": "",
+        "shortId": "",
+        "spiderX": "",
+        "mldsa65Verify": "",
+        "dialMode": "",
+        "tcpUserTimeout": null,
+        "finalmask": null,
+        "uot": false,
+        "rawLink": "ss://2022-blake3-aes-128-gcm%3AAAAAAAAAAAAAAAAAAAAAAA%3D%3D@example.com:443#SS2022"
+      },
+      "config": {
+        "log": {
+          "loglevel": "warning"
+        },
+        "inbounds": [
+          {
+            "tag": "mixed-in",
+            "listen": "127.0.0.1",
+            "port": 18089,
+            "protocol": "mixed",
+            "settings": {
+              "auth": "noauth",
+              "udp": true,
+              "allowTransparent": false
+            },
+            "sniffing": {
+              "enabled": true,
+              "destOverride": [
+                "http",
+                "tls",
+                "quic"
+              ],
+              "routeOnly": false
+            }
+          }
+        ],
+        "outbounds": [
+          {
+            "tag": "proxy",
+            "protocol": "shadowsocks",
+            "settings": {
+              "address": "example.com",
+              "port": 443,
+              "password": "AAAAAAAAAAAAAAAAAAAAAA==",
+              "method": "2022-blake3-aes-128-gcm"
+            },
+            "streamSettings": {
+              "network": "raw"
+            }
+          },
+          {
+            "tag": "direct",
+            "protocol": "freedom"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ss-obfs",
+      "ok": true,
+      "profile": {
+        "type": "ss",
+        "name": "SS Obfs",
+        "address": "example.com",
+        "port": 80,
+        "method": "aes-256-gcm",
+        "password": "secret",
+        "network": "raw",
+        "headerType": "http",
+        "host": "cdn.example.com",
+        "path": "/",
+        "security": "",
+        "sni": "",
+        "fingerprint": "",
+        "alpn": [],
+        "cipherSuites": "",
+        "curvePreferences": [],
+        "enableSessionResumption": false,
+        "echConfigList": "",
+        "verifyPeerCertByName": "",
+        "pinnedPeerCertSha256": "",
+        "allowInsecure": false,
+        "publicKey": "",
+        "shortId": "",
+        "spiderX": "",
+        "mldsa65Verify": "",
+        "dialMode": "",
+        "tcpUserTimeout": null,
+        "finalmask": null,
+        "uot": false,
+        "rawLink": "ss://YWVzLTI1Ni1nY206c2VjcmV0@example.com:80?plugin=obfs-local%3Bobfs%3Dhttp%3Bobfs-host%3Dcdn.example.com#SS%20Obfs"
+      },
+      "config": {
+        "log": {
+          "loglevel": "warning"
+        },
+        "inbounds": [
+          {
+            "tag": "mixed-in",
+            "listen": "127.0.0.1",
+            "port": 18089,
+            "protocol": "mixed",
+            "settings": {
+              "auth": "noauth",
+              "udp": true,
+              "allowTransparent": false
+            },
+            "sniffing": {
+              "enabled": true,
+              "destOverride": [
+                "http",
+                "tls",
+                "quic"
+              ],
+              "routeOnly": false
+            }
+          }
+        ],
+        "outbounds": [
+          {
+            "tag": "proxy",
+            "protocol": "shadowsocks",
+            "settings": {
+              "address": "example.com",
+              "port": 80,
+              "password": "secret",
+              "method": "aes-256-gcm"
+            },
+            "streamSettings": {
+              "network": "raw",
+              "rawSettings": {
+                "header": {
+                  "type": "http",
+                  "request": {
+                    "version": "1.1",
+                    "method": "GET",
+                    "path": [
+                      "/"
+                    ],
+                    "headers": {
+                      "Host": [
+                        "cdn.example.com"
+                      ],
+                      "User-Agent": [
+                        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+                      ],
+                      "Accept-Encoding": [
+                        "gzip, deflate"
+                      ],
+                      "Connection": [
+                        "keep-alive"
+                      ],
+                      "Pragma": "no-cache"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "tag": "direct",
+            "protocol": "freedom"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ss-v2ray-plugin",
+      "ok": true,
+      "profile": {
+        "type": "ss",
+        "name": "SS Plugin",
+        "address": "example.com",
+        "port": 443,
+        "method": "aes-256-gcm",
+        "password": "secret",
+        "network": "ws",
+        "headerType": "none",
+        "host": "cdn.example.com",
+        "path": "/plug",
+        "security": "tls",
+        "sni": "cdn.example.com",
+        "fingerprint": "chrome",
+        "alpn": [],
+        "cipherSuites": "",
+        "curvePreferences": [],
+        "enableSessionResumption": false,
+        "echConfigList": "",
+        "verifyPeerCertByName": "",
+        "pinnedPeerCertSha256": "",
+        "allowInsecure": false,
+        "publicKey": "",
+        "shortId": "",
+        "spiderX": "",
+        "mldsa65Verify": "",
+        "dialMode": "",
+        "tcpUserTimeout": null,
+        "finalmask": null,
+        "uot": false,
+        "rawLink": "ss://YWVzLTI1Ni1nY206c2VjcmV0@example.com:443?plugin=v2ray-plugin%3Bmode%3Dwebsocket%3Bhost%3Dcdn.example.com%3Bpath%3D%2Fplug%3Btls%3Bmux%3D0#SS%20Plugin"
+      },
+      "config": {
+        "log": {
+          "loglevel": "warning"
+        },
+        "inbounds": [
+          {
+            "tag": "mixed-in",
+            "listen": "127.0.0.1",
+            "port": 18089,
+            "protocol": "mixed",
+            "settings": {
+              "auth": "noauth",
+              "udp": true,
+              "allowTransparent": false
+            },
+            "sniffing": {
+              "enabled": true,
+              "destOverride": [
+                "http",
+                "tls",
+                "quic"
+              ],
+              "routeOnly": false
+            }
+          }
+        ],
+        "outbounds": [
+          {
+            "tag": "proxy",
+            "protocol": "shadowsocks",
+            "settings": {
+              "address": "example.com",
+              "port": 443,
+              "password": "secret",
+              "method": "aes-256-gcm"
+            },
+            "streamSettings": {
+              "network": "ws",
+              "security": "tls",
+              "tlsSettings": {
+                "serverName": "cdn.example.com",
+                "fingerprint": "chrome"
+              },
+              "wsSettings": {
+                "path": "/plug",
+                "host": "cdn.example.com"
+              }
+            }
+          },
+          {
+            "tag": "direct",
+            "protocol": "freedom"
+          }
+        ]
+      }
+    },
+    {
+      "name": "socks-url",
+      "ok": true,
+      "profile": {
+        "type": "socks",
+        "name": "Socks URL",
+        "address": "1.2.3.4",
+        "port": 1080,
+        "username": "user",
+        "password": "pass",
+        "network": "raw",
+        "headerType": "none",
+        "host": "",
+        "path": "",
+        "security": "",
+        "sni": "",
+        "fingerprint": "",
+        "alpn": [],
+        "cipherSuites": "",
+        "curvePreferences": [],
+        "enableSessionResumption": false,
+        "echConfigList": "",
+        "verifyPeerCertByName": "",
+        "pinnedPeerCertSha256": "",
+        "allowInsecure": false,
+        "publicKey": "",
+        "shortId": "",
+        "spiderX": "",
+        "mldsa65Verify": "",
+        "dialMode": "",
+        "tcpUserTimeout": null,
+        "finalmask": null,
+        "rawLink": "socks5://user:pass@1.2.3.4:1080#Socks%20URL"
+      },
+      "config": {
+        "log": {
+          "loglevel": "warning"
+        },
+        "inbounds": [
+          {
+            "tag": "mixed-in",
+            "listen": "127.0.0.1",
+            "port": 18089,
+            "protocol": "mixed",
+            "settings": {
+              "auth": "noauth",
+              "udp": true,
+              "allowTransparent": false
+            },
+            "sniffing": {
+              "enabled": true,
+              "destOverride": [
+                "http",
+                "tls",
+                "quic"
+              ],
+              "routeOnly": false
+            }
+          }
+        ],
+        "outbounds": [
+          {
+            "tag": "proxy",
+            "protocol": "socks",
+            "settings": {
+              "address": "1.2.3.4",
+              "port": 1080,
+              "user": "user",
+              "pass": "pass"
+            },
+            "streamSettings": {
+              "network": "raw"
+            }
+          },
+          {
+            "tag": "direct",
+            "protocol": "freedom"
+          }
+        ]
+      }
+    },
+    {
+      "name": "socks-legacy",
+      "ok": true,
+      "profile": {
+        "type": "socks",
+        "name": "Socks Legacy",
+        "address": "1.2.3.4",
+        "port": 1080,
+        "username": "user",
+        "password": "pass",
+        "network": "raw",
+        "headerType": "none",
+        "host": "",
+        "path": "",
+        "security": "",
+        "sni": "",
+        "fingerprint": "",
+        "alpn": [],
+        "cipherSuites": "",
+        "curvePreferences": [],
+        "enableSessionResumption": false,
+        "echConfigList": "",
+        "verifyPeerCertByName": "",
+        "pinnedPeerCertSha256": "",
+        "allowInsecure": false,
+        "publicKey": "",
+        "shortId": "",
+        "spiderX": "",
+        "mldsa65Verify": "",
+        "dialMode": "",
+        "tcpUserTimeout": null,
+        "finalmask": null,
+        "rawLink": "socks://dXNlcjpwYXNzQDEuMi4zLjQ6MTA4MA==#Socks%20Legacy"
+      },
+      "config": {
+        "log": {
+          "loglevel": "warning"
+        },
+        "inbounds": [
+          {
+            "tag": "mixed-in",
+            "listen": "127.0.0.1",
+            "port": 18089,
+            "protocol": "mixed",
+            "settings": {
+              "auth": "noauth",
+              "udp": true,
+              "allowTransparent": false
+            },
+            "sniffing": {
+              "enabled": true,
+              "destOverride": [
+                "http",
+                "tls",
+                "quic"
+              ],
+              "routeOnly": false
+            }
+          }
+        ],
+        "outbounds": [
+          {
+            "tag": "proxy",
+            "protocol": "socks",
+            "settings": {
+              "address": "1.2.3.4",
+              "port": 1080,
+              "user": "user",
+              "pass": "pass"
+            },
+            "streamSettings": {
+              "network": "raw"
+            }
+          },
+          {
+            "tag": "direct",
+            "protocol": "freedom"
+          }
+        ]
+      }
+    },
+    {
+      "name": "err-http",
+      "ok": false,
+      "error": "پروتکل http پشتیبانی نمیشود"
+    },
+    {
+      "name": "err-kcp",
+      "ok": false,
+      "error": "ترنسپورت kcp پشتیبانی نمیشود (پشتیبانیشده: raw/tcp, ws, grpc, httpupgrade, xhttp)"
+    },
+    {
+      "name": "err-bad-vmess",
+      "ok": false,
+      "error": "لینک VMess قابل خواندن نیست (Base64 نامعتبر)"
+    }
+  ],
+  "parseLinksCount": 3
+}</pre>
+<script src="../extension/lib/parser.js"></script>
+<script src="../extension/lib/xray.js"></script>
+<script>
+(function () {
+  function b64(s) { return btoa(unescape(encodeURIComponent(s))); }
+  function vmess(obj) { return 'vmess://' + b64(JSON.stringify(obj)); }
+
+  var uuid = '11111111-2222-3333-4444-555555555555';
+  var pbk = 'SbVKOEMjXx8Xf0hL9Lc9I_LpVjJ9h0B4h0nQ0y1Vv0M';
+  var cases = [
+    { name: 'vless-reality', link: 'vless://' + uuid + '@example.com:443?type=tcp&security=reality&pbk=' + pbk + '&fp=chrome&sni=www.example.com&sid=0123&spx=%2F&flow=xtls-rprx-vision&encryption=none#Reality%20Node' },
+    { name: 'vless-ws-tls', link: 'vless://' + uuid + '@example.com:443?type=ws&security=tls&sni=example.com&host=cdn.example.com&path=%2Fws%3Fed%3D2048&fp=chrome&alpn=h2%2Chttp%2F1.1#WS' },
+    { name: 'vless-xhttp', link: 'vless://' + uuid + '@example.com:443?type=xhttp&path=%2Fx&host=example.com&mode=stream-up&extra=%7B%22xPaddingBytes%22%3A%22100-1000%22%7D&security=tls&sni=example.com#XHTTP' },
+    { name: 'vless-grpc-reality', link: 'vless://' + uuid + '@example.com:443?type=grpc&security=reality&serviceName=grpcsvc&mode=multi&pbk=' + pbk + '&sni=example.com&sid=ab#gRPC' },
+    { name: 'vless-httpupgrade', link: 'vless://' + uuid + '@example.com:443?type=httpupgrade&host=example.com&path=%2Fup&security=tls&sni=example.com#HU' },
+    { name: 'vless-raw-http', link: 'vless://' + uuid + '@example.com:80?type=tcp&headerType=http&host=example.com,www.example.com&path=%2Fa,%2Fb#RawHTTP' },
+    { name: 'vless-tls-extras', link: 'vless://' + uuid + '@example.com:443?type=ws&security=tls&sni=example.com&host=example.com&path=%2F&alpn=h2&fp=firefox&cs=TLS_AES_128_GCM_SHA256&cp=X25519&esr=1&vcn=example.com&pcs=' + 'ab'.repeat(32) + '&ech=AEn%2BDQBFKwAgACABWIHUGj4u%2B2r4#Extras' },
+    { name: 'vless-finalmask', link: 'vless://' + uuid + '@example.com:443?type=tcp&security=reality&pbk=' + pbk + '&sni=example.com&sid=ab&fm=' + encodeURIComponent(JSON.stringify({ tcp: [{ type: 'fragment', settings: { packets: 'tlshello', lengths: ['0', '104', '1'], delays: ['0'], maxSplit: '0' } }] })) + '#FM' },
+    { name: 'vless-ipv6', link: 'vless://' + uuid + '@[2001:db8::1]:443?type=tcp&security=tls&sni=example.com#IPv6' },
+    { name: 'vless-ipv6-bare', link: 'vless://' + uuid + '@2001:db8::1:443?type=xhttp&security=tls&sni=example.com&path=%2Fx#IPv6%20Bare' },
+    { name: 'vmess-ws-tls', link: vmess({ v: 2, ps: 'VMess WS', add: 'example.com', port: '443', id: uuid, aid: '0', scy: 'auto', net: 'ws', type: 'none', host: 'cdn.example.com', path: '/vm', tls: 'tls', sni: 'example.com', alpn: 'h2,http/1.1', fp: 'chrome' }) },
+    { name: 'vmess-grpc', link: vmess({ v: 2, ps: 'VMess gRPC', add: 'example.com', port: 443, id: uuid, aid: 0, scy: 'chacha20-poly1305', net: 'grpc', type: 'multi', host: 'grpc.example.com', path: 'svc', tls: 'tls', sni: 'example.com' }) },
+    { name: 'vmess-xhttp', link: vmess({ v: 2, ps: 'VMess XHTTP', add: 'example.com', port: 443, id: uuid, net: 'xhttp', type: 'packet-up', host: 'example.com', path: '/x', tls: 'tls', sni: 'example.com' }) },
+    { name: 'vmess-raw-tcp', link: vmess({ v: 2, ps: 'VMess TCP', add: 'example.com', port: 8080, id: uuid, net: 'tcp', type: 'none' }) },
+    { name: 'vmess-std-uri', link: 'vmess://' + uuid + '@example.com:443?type=ws&security=tls&sni=example.com&host=example.com&path=%2Fstd&encryption=auto#Std' },
+    { name: 'trojan-ws', link: 'trojan://p%40ss%3Aword@example.com:443?security=tls&sni=example.com&type=ws&host=example.com&path=%2Ft&fp=chrome#Trojan%20WS' },
+    { name: 'trojan-reality', link: 'trojan://secret@example.com:443?security=reality&sni=example.com&pbk=' + pbk + '&sid=12ab&type=tcp#Trojan%20Reality' },
+    { name: 'ss-sip002', link: 'ss://' + b64('aes-256-gcm:secret').replace(/=+$/, '') + '@example.com:8388#SS%20SIP' },
+    { name: 'ss-legacy', link: 'ss://' + b64('aes-128-gcm:pass@example.com:8443') + '#SS%20Legacy' },
+    { name: 'ss-2022', link: 'ss://2022-blake3-aes-128-gcm%3A' + encodeURIComponent('AAAAAAAAAAAAAAAAAAAAAA==') + '@example.com:443#SS2022' },
+    { name: 'ss-obfs', link: 'ss://' + b64('aes-256-gcm:secret').replace(/=+$/, '') + '@example.com:80?plugin=' + encodeURIComponent('obfs-local;obfs=http;obfs-host=cdn.example.com') + '#SS%20Obfs' },
+    { name: 'ss-v2ray-plugin', link: 'ss://' + b64('aes-256-gcm:secret').replace(/=+$/, '') + '@example.com:443?plugin=' + encodeURIComponent('v2ray-plugin;mode=websocket;host=cdn.example.com;path=/plug;tls;mux=0') + '#SS%20Plugin' },
+    { name: 'socks-url', link: 'socks5://user:pass@1.2.3.4:1080#Socks%20URL' },
+    { name: 'socks-legacy', link: 'socks://' + b64('user:pass@1.2.3.4:1080') + '#Socks%20Legacy' },
+    { name: 'err-http', link: 'http://example.com:8080#NotProxy' },
+    { name: 'err-kcp', link: 'vless://' + uuid + '@example.com:443?type=kcp#KCP' },
+    { name: 'err-bad-vmess', link: 'vmess://notbase64!!!' }
+  ];
+
+  var results = [];
+  for (var i = 0; i < cases.length; i++) {
+    var c = cases[i];
+    var r = PattParser.parseLink(c.link);
+    var item = { name: c.name, ok: r.ok };
+    if (r.ok) {
+      item.profile = r.profile;
+      try {
+        item.config = PattXray.buildClientConfig(r.profile, { port: 18089 });
+      } catch (e) {
+        item.configError = String(e && e.message || e);
+      }
+    } else {
+      item.error = r.error;
+    }
+    results.push(item);
+  }
+  var multi = PattParser.parseLinks(cases[0].link + '\n\n' + cases[14].link + '\n' + cases[23].link);
+  document.getElementById('out').textContent = JSON.stringify({ results: results, parseLinksCount: multi.length }, null, 2);
+})();
+</script>
+
+
+</body></html>

@@ -1,0 +1,98 @@
+$ErrorActionPreference = 'Stop'
+$hostName = '__HOST_NAME__'
+$chromeExtId = '__CHROME_EXT_ID__'
+$firefoxExtId = '__FIREFOX_EXT_ID__'
+
+$root = Split-Path -Parent $MyInvocation.MyCommand.Path
+$src = Join-Path $root 'native'
+$dest = Join-Path $env:LOCALAPPDATA 'PattChrome'
+
+Write-Host ''
+Write-Host '=== Patt Browser - local Xray host installer ===' -ForegroundColor Cyan
+Write-Host ''
+
+$hostSrc = Join-Path $src 'patt-chrome-host.exe'
+$xraySrc = Join-Path $src 'xray.exe'
+if (-not (Test-Path $hostSrc)) { throw "Missing file: $hostSrc" }
+if (-not (Test-Path $xraySrc)) { throw "Missing file: $xraySrc" }
+
+# Stop a previously running xray started by the extension.
+$statePath = Join-Path $dest 'state.json'
+if (Test-Path $statePath) {
+    try {
+        $st = Get-Content -Raw -Encoding UTF8 $statePath | ConvertFrom-Json
+        if ($st.pid) {
+            $p = Get-Process -Id ([int]$st.pid) -ErrorAction SilentlyContinue
+            if ($p -and $p.ProcessName -ieq 'xray') {
+                Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
+                Write-Host 'Stopped previously running xray.' -ForegroundColor DarkGray
+            }
+        }
+    } catch { }
+    Remove-Item $statePath -Force -ErrorAction SilentlyContinue
+}
+
+New-Item -ItemType Directory -Force -Path $dest | Out-Null
+Copy-Item -Path $hostSrc -Destination (Join-Path $dest 'patt-chrome-host.exe') -Force
+Copy-Item -Path $xraySrc -Destination (Join-Path $dest 'xray.exe') -Force
+$licSrc = Join-Path $src 'xray-LICENSE.txt'
+if (Test-Path $licSrc) { Copy-Item -Path $licSrc -Destination (Join-Path $dest 'xray-LICENSE.txt') -Force }
+
+$hostExe = Join-Path $dest 'patt-chrome-host.exe'
+$pathJson = $hostExe.Replace('\', '\\')
+
+$chromeManifestPath = Join-Path $dest 'manifest-chrome.json'
+$chromeManifest = @"
+{
+  "name": "$hostName",
+  "description": "Patt Browser local Xray host",
+  "path": "$pathJson",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://$chromeExtId/"
+  ]
+}
+"@
+[System.IO.File]::WriteAllText($chromeManifestPath, $chromeManifest, (New-Object System.Text.UTF8Encoding($false)))
+
+$firefoxManifestPath = Join-Path $dest 'manifest-firefox.json'
+$firefoxManifest = @"
+{
+  "name": "$hostName",
+  "description": "Patt Browser local Xray host",
+  "path": "$pathJson",
+  "type": "stdio",
+  "allowed_extensions": [
+    "$firefoxExtId"
+  ]
+}
+"@
+[System.IO.File]::WriteAllText($firefoxManifestPath, $firefoxManifest, (New-Object System.Text.UTF8Encoding($false)))
+
+function Register-NativeHost([string]$keyPath, [string]$manifestPath) {
+    if (Test-Path $keyPath) { Remove-Item $keyPath -Recurse -Force }
+    New-Item -Path $keyPath -Force | Out-Null
+    Set-Item -Path $keyPath -Value $manifestPath
+}
+
+$chromeKeys = @(
+    "HKCU:\Software\Google\Chrome\NativeMessagingHosts\$hostName",
+    "HKCU:\Software\Chromium\NativeMessagingHosts\$hostName",
+    "HKCU:\Software\Microsoft\Edge\NativeMessagingHosts\$hostName"
+)
+foreach ($k in $chromeKeys) { Register-NativeHost $k $chromeManifestPath }
+Register-NativeHost "HKCU:\Software\Mozilla\NativeMessagingHosts\$hostName" $firefoxManifestPath
+
+Write-Host ''
+Write-Host 'Installed successfully.' -ForegroundColor Green
+Write-Host "Host files:   $dest"
+Write-Host "Native host:  $hostName"
+Write-Host 'Registered:   Chrome, Chromium, Edge, Firefox (current user, no admin needed)'
+Write-Host ''
+Write-Host 'Next steps:' -ForegroundColor Yellow
+Write-Host "  1) Chrome:  open chrome://extensions -> enable Developer mode -> Load unpacked -> $(Join-Path $root 'chrome')"
+Write-Host "  2) Firefox: open about:debugging#/runtime/this-firefox -> Load Temporary Add-on -> $(Join-Path $root 'firefox\manifest.json')"
+Write-Host '  3) If the browser was already open, restart it completely.'
+Write-Host ''
+Write-Host 'See README.md (Persian) for details.' -ForegroundColor DarkGray
+Write-Host ''

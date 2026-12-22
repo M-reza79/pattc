@@ -1,0 +1,6 @@
+# build artifacts / local test state
+build/
+dist/
+tests/out/
+__pycache__/
+*.pyc
