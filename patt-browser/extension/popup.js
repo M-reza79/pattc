@@ -702,6 +702,11 @@
   function init() {
     cacheEls();
     bindEvents();
+    try {
+      var manifest = (hasBrowserNs ? browser.runtime : chrome.runtime).getManifest();
+      var verEl = document.querySelector('.ver');
+      if (verEl && manifest && manifest.version) verEl.textContent = 'v' + manifest.version;
+    } catch (e) {}
     send('state').then(function (s) {
       state = s;
       render();

@@ -8,6 +8,27 @@
 
 ## نصب سریع (ویندوز)
 
+### روش ۰ — دانلود زیپ از GitHub Releases (ساده‌ترین)
+
+در صفحهٔ [Releases مخزن](https://github.com/M-reza79/pattc/releases) آخرین فایل زیر را دانلود کن:
+
+```
+PattBrowser-Chrome-v<version>.zip
+```
+
+این زیپ تک‌فایلی شامل همه‌چیز است:
+- پوشهٔ `PattBrowser-Chrome/` → همین را در Chrome با **Load unpacked** اضافه می‌کنی
+- `INSTALL-HOST.bat` و پوشهٔ `host/` → نصب هستهٔ محلی Xray و ثبت Native Messaging (بدون نیاز به ادمین)
+- `README-FA.txt` → راهنمای کوتاه فارسی
+
+مراحل:
+1. زیپ را از حالت فشرده خارج کن.
+2. روی `INSTALL-HOST.bat` دابل‌کلیک کن (فقط بار اول؛ اگر Chrome باز بود بعدش ببند و باز کن).
+3. در Chrome به `chrome://extensions` برو، **Developer mode** را روشن کن، **Load unpacked** را بزن و پوشهٔ `PattBrowser-Chrome` را انتخاب کن.
+4. آیکون «پت کروم» را پین کن، کانفیگ اضافه کن و **اتصال** را بزن.
+
+> این زیپ به‌صورت خودکار با هر push روی شاخهٔ `main` توسط GitHub Actions ساخته و به‌عنوان Release جدید منتشر می‌شود (فایل `.github/workflows/release.yml`).
+
 ### روش ۱ — فایل نصبی (پیشنهادی)
 
 فایل زیر را دابل‌کلیک کن:
@@ -76,7 +97,25 @@ dist\install.bat
 
 ## ساخت خروجی ریلیز (مثل `flutter build release`)
 
-برای ساخت یک‌جای همهٔ خروجی‌ها:
+### زیپ تک‌فایلی برای Chrome (همان دارایی GitHub Release)
+
+```bash
+python tools/build_zip.py
+# یا با نسخهٔ دلخواه:
+# PowerShell:  $env:PATT_VERSION="1.0.5"; python tools/build_zip.py
+# bash:        PATT_VERSION=1.0.5 python tools/build_zip.py
+```
+
+خروجی: `release/PattBrowser-Chrome-v<version>.zip` — یک فایل زیپ شامل پوشهٔ `PattBrowser-Chrome`، نصب‌کنندهٔ هسته (`INSTALL-HOST.bat` + `host/`)، و `README-FA.txt`.
+
+در GitHub، ورک‌فلو [`.github/workflows/release.yml`](../.github/workflows/release.yml) با هر push روی `main`:
+1. نسخه را به‌صورت `1.0.<شمارهٔ اجرای ورک‌فلو>` تنظیم می‌کند (Extension ID ثابت از `keys/chrome-extension-pub.b64`).
+2. `tools/build_zip.py` را اجرا می‌کند (Pillow، csc ویندوز و Xray-core از Releases رسمی XTLS).
+3. یک GitHub Release با تگ `v1.0.<شماره>` می‌سازد و همان یک زیپ را ضمیمه می‌کند.
+
+### خروجی‌های اضافی محلی (Setup / CRX / XPI)
+
+برای ساخت یک‌جای همهٔ خروجی‌های محلی:
 
 ```bash
 # ویندوز: دابل‌کلیک روی build-release.bat  یا:

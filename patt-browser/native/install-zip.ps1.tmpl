@@ -1,0 +1,77 @@
+$ErrorActionPreference = 'Stop'
+$hostName = '__HOST_NAME__'
+$chromeExtId = '__CHROME_EXT_ID__'
+
+$src = Split-Path -Parent $MyInvocation.MyCommand.Path
+$dest = Join-Path $env:LOCALAPPDATA 'PattChrome'
+$extDir = Join-Path (Split-Path -Parent $src) 'PattBrowser-Chrome'
+
+Write-Host ''
+Write-Host '=== Patt Browser - install local Xray host ===' -ForegroundColor Cyan
+Write-Host ''
+
+$hostSrc = Join-Path $src 'patt-chrome-host.exe'
+$xraySrc = Join-Path $src 'xray.exe'
+if (-not (Test-Path $hostSrc)) { throw "Missing file: $hostSrc" }
+if (-not (Test-Path $xraySrc)) { throw "Missing file: $xraySrc" }
+
+# Stop a previously running xray started by the extension.
+$statePath = Join-Path $dest 'state.json'
+if (Test-Path $statePath) {
+    try {
+        $st = Get-Content -Raw -Encoding UTF8 $statePath | ConvertFrom-Json
+        if ($st.pid) {
+            $p = Get-Process -Id ([int]$st.pid) -ErrorAction SilentlyContinue
+            if ($p -and $p.ProcessName -ieq 'xray') {
+                Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
+            }
+        }
+    } catch { }
+    Remove-Item $statePath -Force -ErrorAction SilentlyContinue
+}
+
+New-Item -ItemType Directory -Force -Path $dest | Out-Null
+Copy-Item -Path $hostSrc -Destination (Join-Path $dest 'patt-chrome-host.exe') -Force
+Copy-Item -Path $xraySrc -Destination (Join-Path $dest 'xray.exe') -Force
+$licSrc = Join-Path $src 'xray-LICENSE.txt'
+if (Test-Path $licSrc) { Copy-Item -Path $licSrc -Destination (Join-Path $dest 'xray-LICENSE.txt') -Force }
+
+$exePath = Join-Path $dest 'patt-chrome-host.exe'
+$pathJson = $exePath.Replace('\', '\\')
+$manifestPath = Join-Path $dest 'manifest-chrome.json'
+$manifest = @"
+{
+  "name": "$hostName",
+  "description": "Patt Browser local Xray host",
+  "path": "$pathJson",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://$chromeExtId/"
+  ]
+}
+"@
+[System.IO.File]::WriteAllText($manifestPath, $manifest, (New-Object System.Text.UTF8Encoding($false)))
+
+function Register-NativeHost([string]$keyPath, [string]$manifestFile) {
+    if (Test-Path $keyPath) { Remove-Item $keyPath -Recurse -Force }
+    New-Item -Path $keyPath -Force | Out-Null
+    Set-Item -Path $keyPath -Value $manifestFile
+}
+
+$keys = @(
+    "HKCU:\Software\Google\Chrome\NativeMessagingHosts\$hostName",
+    "HKCU:\Software\Chromium\NativeMessagingHosts\$hostName",
+    "HKCU:\Software\Microsoft\Edge\NativeMessagingHosts\$hostName"
+)
+foreach ($k in $keys) { Register-NativeHost $k $manifestPath }
+
+Write-Host 'Host installed successfully.' -ForegroundColor Green
+Write-Host "Location: $dest"
+Write-Host ''
+Write-Host 'Now load the extension in Chrome:' -ForegroundColor Yellow
+Write-Host '  1) Open chrome://extensions and enable Developer mode'
+Write-Host '  2) Click "Load unpacked" and select this folder:'
+Write-Host "     $extDir"
+Write-Host '  3) Pin the Patt Browser icon, add a config and press Connect.'
+Write-Host '  (Restart Chrome completely if it was already open during this install.)'
+Write-Host ''

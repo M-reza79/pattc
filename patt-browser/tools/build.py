@@ -13,6 +13,7 @@ import base64
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -24,6 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 BUILD = ROOT / "build"
 KEYS = BUILD / "keys"
+PUBKEY_FILE = ROOT / "keys" / "chrome-extension-pub.b64"
 HOST_NAME = "com.patt.browser"
 FIREFOX_EXT_ID = "patt-browser@patterniha.local"
 
@@ -44,6 +46,16 @@ def find_csc():
 
 
 def ensure_keys():
+    # A fixed public key in the repository keeps the unpacked extension ID
+    # (and therefore the native-messaging allow-list) stable across CI builds
+    # and releases without committing the private signing key.
+    if PUBKEY_FILE.exists():
+        pub_b64 = PUBKEY_FILE.read_text(encoding="ascii").strip()
+        pub = base64.b64decode(pub_b64)
+        digest = hashlib.sha256(pub).hexdigest()[:32]
+        ext_id = "".join(chr(ord("a") + int(ch, 16)) for ch in digest)
+        return pub_b64, ext_id
+
     KEYS.mkdir(parents=True, exist_ok=True)
     pem = KEYS / "chrome-extension-key.pem"
     der = KEYS / "chrome-extension-pub.der"
@@ -60,6 +72,18 @@ def ensure_keys():
     digest = hashlib.sha256(pub).hexdigest()[:32]
     ext_id = "".join(chr(ord("a") + int(ch, 16)) for ch in digest)
     return pub_b64, ext_id
+
+
+def resolve_version():
+    version = os.environ.get("PATT_VERSION", "").strip()
+    if not version:
+        version = json.loads((ROOT / "manifests" / "chrome.json").read_text(encoding="utf-8"))["version"]
+    if not re.match(r"^\d+(\.\d+){0,3}$", version):
+        raise SystemExit("Invalid extension version %r (must be 1-4 dot-separated integers)" % version)
+    for part in version.split("."):
+        if int(part) > 65535:
+            raise SystemExit("Invalid extension version %r (each part must be <= 65535)" % version)
+    return version
 
 
 def compile_host():
@@ -97,8 +121,12 @@ def find_xray():
     log("xray.exe not found locally; downloading latest Xray-core release")
     cache = BUILD / "cache"
     cache.mkdir(parents=True, exist_ok=True)
+    headers = {"User-Agent": "patt-browser-build"}
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if token:
+        headers["Authorization"] = "Bearer " + token
     req = urllib.request.Request("https://api.github.com/repos/XTLS/Xray-core/releases/latest",
-                                 headers={"User-Agent": "patt-browser-build"})
+                                 headers=headers)
     with urllib.request.urlopen(req, timeout=30) as r:
         release = json.load(r)
     asset = None
@@ -156,15 +184,18 @@ def main():
         if not (ROOT / "extension" / "icons" / "icon128.png").exists():
             raise SystemExit("Pillow is required to generate icons (or provide extension/icons/icon*.png)")
 
-    # 2. extension key + ID
+    # 2. extension key + ID + version
     pub_b64, chrome_id = ensure_keys()
-    log("Chrome extension ID: %s" % chrome_id)
+    version = resolve_version()
+    log("Chrome extension ID: %s (version %s)" % (chrome_id, version))
 
     # 3. manifests
     chrome_manifest = json.loads((ROOT / "manifests" / "chrome.json").read_text(encoding="utf-8"))
+    chrome_manifest["version"] = version
     firefox_manifest_text = (ROOT / "manifests" / "firefox.json").read_text(encoding="utf-8")
     firefox_manifest_text = firefox_manifest_text.replace("__FIREFOX_EXT_ID__", FIREFOX_EXT_ID)
     firefox_manifest = json.loads(firefox_manifest_text)
+    firefox_manifest["version"] = version
     copy_extension("chrome", chrome_manifest, pub_b64)
     copy_extension("firefox", firefox_manifest, pub_b64)
 
@@ -194,6 +225,7 @@ def main():
     print()
     print("=" * 62)
     print("Build finished: %s" % DIST)
+    print("  Version             : %s" % version)
     print("  Chrome extension ID : %s" % chrome_id)
     print("  Firefox extension ID: %s" % FIREFOX_EXT_ID)
     print("  Native host name    : %s" % HOST_NAME)
